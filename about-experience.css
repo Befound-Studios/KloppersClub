@@ -1,0 +1,71 @@
+.about-page section { scroll-margin-top: 112px; }
+.hero.about-hero {
+  min-height: clamp(460px, 47vw, 720px);
+  display: flex;
+  align-items: end;
+  padding: 150px 0 54px;
+  color: white;
+  background: linear-gradient(0deg, #0d1d31 5%, #0d1d31ab 44%, #0d1d3120 90%),
+    url('assets/photographers-group-portrait.webp') center 38% / cover;
+}
+.about-hero h1 { margin: 12px 0; font-size: clamp(42px, 7vw, 88px); line-height: 1.03; }
+.about-hero p { max-width: 52ch; }
+.about-jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
+.about-jump a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; }
+.about-page .section { padding: clamp(38px, 6vw, 78px) 0; }
+.about-page .section h2 {
+  margin: 0 0 12px;
+  color: #183b78;
+  font: 800 clamp(28px, 5vw, 50px)/1.1 Montserrat, Inter, sans-serif;
+  letter-spacing: -.04em;
+}
+.about-rounds { background: #edf3fb; }
+.about-round-list { max-width: 920px; margin: 24px 0; border-top: 1px solid #c2cede; }
+.about-round-list details { border-bottom: 1px solid #c2cede; }
+.about-round-list summary { min-height: 48px; padding: 14px 8px; font-weight: 700; cursor: pointer; }
+.about-round-list summary span { display: inline-block; min-width: 5rem; margin-inline: 8px; color: #183b78; }
+.about-round-list details > div { padding: 0 18px 16px; }
+.about-round-list details p { margin: 0 0 8px; }
+.about-winners-link { font-weight: 700; }
+.about-team .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 22px; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-round-list details[open] > div { animation: about-round-open 180ms ease-out; }
+  @keyframes about-round-open { from { opacity: .45; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 680px) {
+  .hero.about-hero {
+    min-height: 0;
+    padding: calc(92px + 27vw) 0 30px;
+    background-color: #0d1d31;
+    background-image: linear-gradient(180deg, #0d1d3120 90px, transparent 108px, #0d1d31 calc(100px + 34vw)), url('assets/photographers-group-portrait.webp');
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% auto;
+    background-position: center top, center 88px;
+  }
+}
+
+.about-equipment-guide {
+  max-width: 760px;
+  margin-block: 20px;
+  padding: 12px 18px;
+  border: 1px solid #c2cede;
+  border-radius: 12px;
+  scroll-margin-top: 112px;
+}
+.about-equipment-guide summary {
+  min-height: 44px;
+  padding-block: 8px;
+  color: #183b78;
+  font-weight: 700;
+  cursor: pointer;
+}
+.about-equipment-guide dt { font-weight: 700; }
+.about-equipment-guide dd { margin: 0 0 12px; }
+
+.about-hero .about-image-credit { margin: 8px 0 0; font-size: .75rem; }
+
+@media (max-width: 680px) {
+  .about-jump { column-gap: 14px; }
+  .about-team .actions > a { max-width: 100%; white-space: normal; }
+  .about-round-list summary span { min-width: 0; margin-inline: 4px 8px; }
+}

@@ -1,0 +1,150 @@
+
+/* One continuous, responsive competition campaign; artwork is isolated from the source poster,
+   while all competition copy remains live HTML. */
+.current-competition{padding:155px 0 65px;color:#fff;background:radial-gradient(ellipse at 50% 24%,#24384d 0%,#14253a 43%,#0c1727 85%);overflow:hidden}
+.competition-campaign{max-width:1000px;margin-inline:auto;text-align:center}
+.campaign-heading{margin:0 auto 28px}.campaign-round{margin:0 0 10px;color:#b5d4ef;font-size:12px;font-weight:700;letter-spacing:.2em}.campaign-kicker{margin:0;font:800 clamp(19px,3.1vw,35px)/1.2 Montserrat,Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.035em;color:#fff}
+.campaign-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,30px);max-width:740px;margin:0 auto 24px;padding-top:24px}
+.campaign-print{position:relative;min-width:0;margin:0;border:1px solid #ffffff45;box-shadow:0 12px 24px #0006}.campaign-print:before,.campaign-print:after{content:"";position:absolute;top:-26px;width:1px;height:27px;background:#b9c8d5a0;z-index:2}.campaign-print:before{left:20%}.campaign-print:after{right:20%}
+.campaign-art,.campaign-camera{background-image:url('assets/round-one-competition-poster.webp');background-repeat:no-repeat}
+.campaign-macro{aspect-ratio:188/241;background-size:478.72340425531917% 527.8008298755186%;background-position:16.713483146067414% 13.870029097963144%}.campaign-landscape{aspect-ratio:215/245;background-size:418.60465116279073% 519.1836734693877%;background-position:49.92700729927007% 13.924050632911392%}.campaign-portrait{aspect-ratio:192/244;background-size:468.75% 521.311475409836%;background-position:83.47457627118644% 13.910505836575876%}
+.campaign-art{width:100%;height:100%;aspect-ratio:auto}.campaign-print{aspect-ratio: .81}
+.current-competition h1{margin:0 auto 12px;font:800 clamp(54px,8.2vw,106px)/.94 Montserrat,Inter,Arial,sans-serif;letter-spacing:-.055em;color:#fff;text-wrap:balance;scroll-margin-top:135px}
+.campaign-camera{aspect-ratio:555/258;background-size:162.16216216216216% 493.0232558139535%;background-position:46.3768115942029% 53.15581854043393%;width:min(100%,600px);margin:0 auto 18px;mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.campaign-prize{max-width:760px;margin:0 auto 12px;font:800 clamp(24px,3.5vw,40px)/1.1 Montserrat,Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.025em;color:#fff}.campaign-prize strong{color:#fff}
+.campaign-categories{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 0;list-style:none;padding:0;margin:14px auto 12px;color:#afd0ec;font:800 clamp(13px,1.7vw,20px)/1.4 Montserrat,Inter,Arial,sans-serif;text-transform:uppercase}.campaign-categories li{padding:0 12px;border-right:1px solid #a8c5df99}.campaign-categories li:last-child{border:0}
+.campaign-location{margin:0 auto 30px;font-size:clamp(15px,2vw,19px);line-height:1.5;color:#f2f6fa}
+.campaign-rules{display:grid;grid-template-columns:1fr 1fr;gap:32px;text-align:left;padding:28px 0 32px;border-top:1px solid #b6d1e338;border-bottom:1px solid #b6d1e338;scroll-margin-top:125px}
+.campaign-rules section+section{border-left:1px solid #b6d1e366;padding-left:32px}.campaign-rules h2{margin:0 0 12px;color:#afd0ec;font:800 clamp(20px,2.4vw,28px)/1.15 Montserrat,Inter,Arial,sans-serif;text-transform:uppercase}.campaign-rules ul{margin:0;padding-left:22px;color:#fff;font-size:16px;line-height:1.55}.campaign-rules li{margin:0 0 8px;padding-left:3px}.campaign-rules li:last-child{margin-bottom:0}
+.campaign-entry{padding:32px 0 0;scroll-margin-top:125px}.campaign-entry h2{margin:0 0 14px;color:#fff;font:800 clamp(24px,3.6vw,38px)/1.15 Montserrat,Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.025em}.campaign-entry p{margin:0 0 14px;color:#e9f0f8;font-size:16px;line-height:1.65}.campaign-entry a:not(.button){color:#fff;text-underline-offset:4px;overflow-wrap:anywhere}
+.campaign-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 16px}.campaign-actions .button{background:#fd740d;border-color:#fd740d;color:#fff}.campaign-actions .button.secondary{background:transparent;border:1px solid #ffffff85;color:#fff}.campaign-entry .campaign-site{font-size:14px;color:#c1d1df}
+@media(max-width:700px){.current-competition{padding:130px 0 42px}.campaign-heading{margin-bottom:20px}.campaign-photo-strip{gap:10px;margin-bottom:20px}.campaign-print:before,.campaign-print:after{top:-19px;height:20px}.campaign-photo-strip{padding-top:18px}.current-competition h1{font-size:clamp(48px,11vw,76px)}.campaign-rules{grid-template-columns:1fr;gap:24px;padding:24px 0}.campaign-rules section+section{border-left:0;border-top:1px solid #b6d1e338;padding:24px 0 0}.campaign-rules ul{font-size:15px}.campaign-categories li{padding:0 8px}.campaign-location{margin-bottom:22px}.campaign-actions .button{flex:1 1 180px;text-align:center}.campaign-entry{padding-top:26px}}
+
+.collateral-dialog{width:min(720px,94vw);max-height:90dvh;margin:auto;padding:24px;box-sizing:border-box;border:1px solid #ffffff70;border-radius:22px;color:#fff;background:linear-gradient(140deg,#ffffff20,#ffffff05),rgba(13,29,49,.86);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 20px 80px #0008,inset 0 1px 0 #ffffff50;overflow:auto}
+.collateral-dialog:not([open]){display:none}.collateral-dialog::backdrop{background:#07111d80;backdrop-filter:blur(14px)}.collateral-header{display:flex;justify-content:space-between;align-items:center;gap:16px}.collateral-header p{font-size:11px;letter-spacing:.15em;color:#b5d4ef;margin:0 0 6px}.collateral-header h2{font-size:clamp(23px,4vw,32px);margin:0;color:white}.collateral-close{border:1px solid #ffffff70;border-radius:50%;width:44px;height:44px;background:#ffffff18;color:#fff;font:28px Arial;cursor:pointer}.collateral-intro{font-size:14px;line-height:1.6;margin:16px 0}.collateral-list{display:grid;gap:8px}.collateral-list article{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid #ffffff30;background:#ffffff0c;border-radius:12px}.collateral-list h3{font-size:16px;color:white;margin:0 0 4px}.collateral-list p{font-size:12px;color:#b5d4ef;margin:0}.collateral-download{background:#fd740d;color:#fff;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}.collateral-pending{font-size:12px;color:#c7d3e0;text-align:right}.collateral-dialog [hidden]{display:none!important}.collateral-existing{color:white;text-underline-offset:3px}.campaign-actions button{font:inherit;cursor:pointer}@media(max-width:480px){.collateral-dialog{padding:16px}.collateral-list article{padding:10px}.collateral-pending{max-width:90px}}
+
+/* Match each hanging thread to a complete clip, and center the campaign footer. */
+.campaign-photo-strip{padding-top:42px}
+.campaign-print{--clip-offset:20%;position:relative}
+.campaign-print:before,.campaign-print:after{top:-43px;height:31px;background:linear-gradient(90deg,#8997a6,#e4e9ef,#8997a6);width:1px}
+.campaign-print:before{left:var(--clip-offset)}.campaign-print:after{right:var(--clip-offset)}
+.campaign-print .campaign-clip{position:absolute;top:-13px;width:22px;height:25px;z-index:3;transform:translateX(-50%);filter:drop-shadow(0 2px 2px #0009)}
+.campaign-print .campaign-clip.left{left:var(--clip-offset)}.campaign-print .campaign-clip.right{left:calc(100% - var(--clip-offset))}
+.campaign-print .campaign-art{background-size:var(--photo-size);background-position:var(--photo-position)}
+.campaign-macro{--photo-size:478.7234% 566.5924%;--photo-position:16.7135% 15.1483%}
+.campaign-landscape{--photo-size:418.6047% 556.1404%;--photo-position:49.927% 15.3405%}
+.campaign-portrait{--photo-size:468.75% 558%;--photo-position:83.4746% 15.3257%}
+.campaign-camera{aspect-ratio:600/300;width:min(100%,650px);background-size:150% 424%;background-position:46% 53.7%;mask-image:radial-gradient(ellipse 76% 80% at 50% 50%,#000 57%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 76% 80% at 50% 50%,#000 57%,transparent 100%)}
+.campaign-entry,.campaign-entry h2,.campaign-entry p,.campaign-entry .campaign-site{text-align:center!important;margin-inline:auto}
+.campaign-entry p{max-width:100%}.campaign-actions{justify-content:center}
+@media(max-width:700px){.campaign-photo-strip{padding-top:32px}.campaign-print:before,.campaign-print:after{top:-32px;height:23px}.campaign-print .campaign-clip{width:17px;height:20px;top:-10px}}
+
+.campaign-lens {
+  display: block;
+  width: min(88%, 540px);
+  height: auto;
+  margin: 4px auto 24px;
+}
+
+.campaign-lens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 15px rgb(0 0 0 / 65%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-lens img {
+    animation: campaign-lens-float 5.6s ease-in-out infinite;
+    translate: var(--lens-x, 0px) var(--lens-y, 0px);
+    transition: translate 280ms ease-out;
+  }
+
+  @keyframes campaign-lens-float {
+    0%, 100% {
+      transform: translateY(0);
+      filter: drop-shadow(0 16px 15px rgb(0 0 0 / 65%));
+    }
+    50% {
+      transform: translateY(-6px);
+      filter: drop-shadow(0 19px 19px rgb(0 0 0 / 54%));
+    }
+  }
+}
+
+
+.campaign-voucher-showcase {
+  background: #eef2f7;
+  padding: clamp(38px, 6vw, 78px) 0;
+}
+.campaign-voucher-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+.campaign-voucher-copy h2 {
+  margin: 0 0 12px;
+  color: #183b78;
+  font: 800 clamp(29px, 4vw, 48px)/1.1 Montserrat, Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.campaign-voucher-copy p { max-width: 38ch; margin: 0; }
+.campaign-voucher-frame { min-width: 0; margin: 0; }
+.campaign-voucher-mat {
+  padding: clamp(12px, 2.2vw, 28px);
+  border: clamp(7px, 1.05vw, 13px) solid #142439;
+  border-radius: 5px;
+  background: #fbfaf7;
+  box-shadow: inset 0 2px 7px #18273a35, 0 14px 34px #0d1d3140;
+}
+.campaign-voucher-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(10px, 2vw, 24px);
+  overflow: hidden;
+  min-height: clamp(190px, 24vw, 325px);
+  padding: clamp(14px, 2.8vw, 36px);
+  border-left: 5px solid #fd740d;
+  background: linear-gradient(130deg, #183b78, #0d1d31 78%);
+  color: #fff;
+}
+.campaign-voucher-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -55%;
+  right: -18%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 12px, #ffffff20 13px 14px, transparent 15px 27px);
+}
+.campaign-voucher-logo {
+  width: min(100%, 170px);
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: white;
+}
+.campaign-voucher-logo img { display: block; width: 100%; height: auto; }
+.campaign-voucher-value span, .campaign-voucher-round {
+  display: block;
+  font-size: clamp(.65rem, 1.35vw, .9rem);
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.campaign-voucher-value strong {
+  display: block;
+  margin-top: 4px;
+  font: 800 clamp(38px, 7vw, 92px)/1 Montserrat, Inter, Arial, sans-serif;
+  letter-spacing: -.055em;
+  color: #fff;
+}
+.campaign-voucher-round { color: #ffd7b2; }
+.campaign-voucher-frame figcaption { margin: 10px 0 0; text-align: center; font-size: .82rem; color: #435570; }
+@media (max-width: 700px) {
+  .campaign-voucher-layout { grid-template-columns: minmax(0, 1fr); }
+}

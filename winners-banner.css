@@ -1,0 +1,65 @@
+.band.winners-banner {
+  display: grid;
+  align-items: center;
+  min-height: clamp(300px, 28vw, 570px);
+  padding: 48px 0;
+  color: #fff;
+  background-color: #183b78;
+  background-image: linear-gradient(90deg, #102c5dce, #102c5d92 55%, #102c5d52),
+    url('assets/photographers-group-portrait.webp');
+  background-size: cover;
+  background-position: center 43%;
+}
+
+.winners-banner .winners-banner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+}
+
+.winners-banner h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  max-width: none;
+  margin: 0;
+}
+
+.winners-banner-copy p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 14px 0 0;
+  color: #fff;
+  max-width: 58ch;
+}
+
+.winners-banner .button {
+  background: #fd740d;
+  color: #fff;
+  border-color: #fd740d;
+  font-size: 14px;
+  padding: 15px 24px;
+  justify-self: end;
+}
+
+@media (max-width: 700px) {
+  .band.winners-banner {
+    min-height: 0;
+    padding: clamp(110px, 27vw, 185px) 0 36px;
+    background-image: linear-gradient(180deg, #183b7825, #183b7890 20vw, #183b78 34vw),
+      url('assets/photographers-group-portrait.webp');
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% auto;
+    background-position: center top;
+  }
+
+  .winners-banner .winners-banner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .winners-banner h2 br { display: none; }
+  .winners-banner-copy p { font-size: 15px; }
+  .winners-banner .button { justify-self: start; }
+}

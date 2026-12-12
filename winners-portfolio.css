@@ -1,0 +1,58 @@
+.winners-page{padding:158px 0 64px;background:#fff;color:#0d1d31}.winners-intro .eyebrow{font-size:11px;letter-spacing:.15em;margin:0 0 18px}.winners-intro h1{font-family:Montserrat,Inter,Arial,sans-serif;font-weight:800;font-size:clamp(36px,4.7vw,62px);line-height:1.1;letter-spacing:-.04em;margin:0 0 20px;max-width:24ch}.winners-intro>p:last-child{font-size:17px;line-height:1.65;margin:0 0 34px}.winner-preview-label{font-size:12px;line-height:1.5;letter-spacing:.04em;color:#465467;margin-bottom:18px}.winner-feature-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:stretch}.winner-profile{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1fr);gap:24px;align-items:center}.winner-profile-photo{margin:0;min-height:340px;height:100%;overflow:hidden;border-radius:8px;background:#e9edf0}.winner-profile-photo img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:86% center}.winner-profile-copy{padding:14px 0}.winner-profile-copy h2{font-size:clamp(26px,2.7vw,36px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}.winner-competition-label{color:#fd740d;font-size:18px;line-height:1.45;font-weight:600;margin:0 0 20px}.winner-profile-intro{font-size:17px;line-height:1.65;margin:0;max-width:26ch}.winner-feature-photo{margin:0;overflow:hidden;border-radius:8px;background:#e9edf0}.winner-feature-photo img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:62% center}.winner-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}.winner-portfolio-grid figure{margin:0;overflow:hidden;border-radius:8px;background:#e9edf0}.winner-portfolio-grid img{display:block;width:100%;height:auto;aspect-ratio:1.8/1;object-fit:cover}.winner-preview-note{text-align:center;font-size:15px;line-height:1.6;font-style:italic;background:#f0f2f4;padding:16px;margin:18px 0 0;max-width:none;border-radius:6px}@media(max-width:1000px){.winner-feature-grid{grid-template-columns:1fr;gap:24px}.winner-profile{grid-template-columns:220px minmax(0,1fr);gap:32px}.winner-profile-photo{min-height:300px}.winner-profile-copy h2{font-size:34px;max-width:14ch}.winner-profile-intro{max-width:38ch}.winner-feature-photo img{aspect-ratio:1.8/1;height:auto}.winner-profile-photo img{height:100%}}@media(max-width:600px){.winners-page{padding:124px 0 44px}.winners-intro h1{font-size:36px}.winners-intro>p:last-child{font-size:16px;margin-bottom:26px}.winner-profile{grid-template-columns:1fr;gap:20px}.winner-profile-photo{width:100%;height:340px;min-height:0}.winner-profile-photo img{aspect-ratio:auto;object-position:85% 35%}.winner-profile-copy{padding:0 0 8px}.winner-profile-copy h2{font-size:30px;max-width:none}.winner-competition-label{font-size:17px;margin-bottom:14px}.winner-profile-intro{font-size:16px}.winner-feature-photo img{aspect-ratio:4/3}.winner-portfolio-grid{grid-template-columns:1fr;gap:16px;margin-top:18px}.winner-portfolio-grid img{aspect-ratio:1.5/1}.winner-preview-note{font-size:14px}}
+
+.winners-page {
+  --portfolio-surface: #eef0f3;
+  --portfolio-well: #e4e8ed;
+  --portfolio-inset: inset 3px 4px 9px rgb(13 29 49 / 13%), inset -3px -3px 8px white;
+  background: #f6f7f9;
+}
+
+.winner-portfolio-preview {
+  padding: clamp(16px, 3vw, 36px);
+  border-radius: clamp(20px, 3vw, 32px);
+  background: var(--portfolio-surface);
+  box-shadow: inset 0 2px 4px white, 5px 9px 22px rgb(13 29 49 / 13%);
+}
+
+.winner-preview-label {
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 13px;
+  border-radius: 999px;
+  color: #183b78;
+  background: var(--portfolio-well);
+  box-shadow: var(--portfolio-inset);
+}
+
+.winner-profile {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 22px);
+  gap: clamp(14px, 2vw, 24px);
+  border-radius: 22px;
+  background: #f8f9fb;
+  box-shadow: var(--icon-tile-shadow);
+}
+.winner-profile-copy h2, .winner-competition-label { color: #183b78; }
+
+.winner-profile-photo, .winner-feature-photo, .winner-portfolio-grid figure {
+  box-sizing: border-box;
+  padding: clamp(6px, 1vw, 12px);
+  border-radius: 18px;
+  background: var(--portfolio-well);
+  box-shadow: var(--portfolio-inset);
+}
+
+.winner-profile-photo img, .winner-feature-photo img, .winner-portfolio-grid img {
+  border-radius: 11px;
+}
+
+.winner-preview-note {
+  border-radius: 14px;
+  color: #465467;
+  background: var(--portfolio-well);
+  box-shadow: var(--portfolio-inset);
+}
+
+@media (max-width: 600px) {
+  .winner-profile-photo { height: clamp(210px, 70vw, 340px); }
+}

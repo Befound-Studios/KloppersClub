@@ -1,0 +1,38 @@
+
+.rounds{gap:20px;align-items:stretch}
+.rounds .card{padding:0;overflow:hidden;display:flex;flex-direction:column;border-bottom:6px solid #d7d9df;border-radius:10px;background:#f0f1f3}
+.rounds .card.active{background:#0d1d31;color:#fff;border-bottom-color:#fd740d}
+.rounds .round-photo{display:block;width:100%;height:130px;aspect-ratio:2.2/1;object-fit:cover;object-position:center 54%}
+.rounds .placeholder-photo{filter:grayscale(1);opacity:.72;object-position:center 62%}
+.rounds .upcoming:nth-child(3) .placeholder-photo{object-position:25% 74%}
+.rounds .upcoming:nth-child(4) .placeholder-photo{object-position:75% 45%}
+.rounds .round-copy{padding:22px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.rounds .eyebrow{margin:0 0 12px;font-size:11px;line-height:1.4;letter-spacing:.12em}
+.rounds h3{font-size:25px;line-height:1.12;letter-spacing:-.035em;margin:0}
+.rounds .upcoming h3{font-size:22px;line-height:1.25;font-weight:400;max-width:12ch}
+.rounds .round-year{font-size:15px;line-height:1.4;margin:12px 0 0}
+.rounds .round-copy>a{font-size:12px;margin-top:16px;text-underline-offset:4px}
+@media(max-width:1050px) and (min-width:801px){.rounds{gap:14px}.rounds .round-copy{padding:18px}.rounds h3{font-size:22px}.rounds .upcoming h3{font-size:20px}}
+@media(max-width:800px){.rounds .round-photo{height:150px}.rounds .round-copy{padding:22px}}
+@media(max-width:420px){.rounds .round-photo{height:165px}.rounds .round-copy{min-height:170px}}
+
+/* Keep the featured round title readable on its dark background. */
+.rounds .card.active .round-copy h3{color:#183b78!important}
+
+.rounds .card, .rounds .card.active {
+  min-width: 0;
+  padding: clamp(8px, 1vw, 14px);
+  border: 0;
+  border-radius: 22px;
+  background: #f4f6f8;
+  color: #183b78;
+  box-shadow: inset 0 2px 4px white, 4px 7px 14px rgb(13 29 49 / 14%);
+  --arrow-color: #183b78;
+}
+.rounds .round-photo-frame { padding: clamp(7px, 1vw, 13px);
+  background: #e4e8ed;
+  border-radius: 20px;
+  box-shadow: inset 3px 4px 9px rgb(13 29 49 / 13%), inset -3px -3px 8px white; }
+.rounds .round-photo { border-radius: 12px; }
+.rounds .round-copy { padding: clamp(12px, 1.5vw, 22px) 8px 12px; }
+.rounds .card.active .eyebrow { color: #183b78; }
