@@ -1,0 +1,9 @@
+/* Select just the original lettering in the Kloppers lockup. */
+body img[src*="kloppers-logo.webp"] {
+  aspect-ratio: 900/390;
+  object-fit: cover;
+  object-position: left center;
+  height: auto !important;
+}
+body .brand-family .brand img, body .footer-logo img {width:78%}
+body .brand-family .brand {max-width:100%}

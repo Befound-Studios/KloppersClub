@@ -54,3 +54,16 @@ ol{gap:16px}.feature,.future{grid-column:1/-1}.future{padding:16px 24px;font-siz
 .feature{min-height:0}.active a{padding-top:clamp(196px,55vw,310px)}.feature img{height:clamp(235px,69vw,395px);object-position:80% top}.feature:after{height:clamp(236px,69vw,396px)} .copy p{font-size:16px}
 footer{font-size:12px;gap:12px;flex-wrap:wrap}.feature:after{background:linear-gradient(0deg,#14294a 1%,#14294aa8 18%,transparent 42%)}
 }
+.feature{background:#10254a;min-height:clamp(336px,36vw,516px)}
+.active img{left:auto;width:67%;object-position:50% 43%}
+.feature:after{background:linear-gradient(90deg,#10254a 33%,rgba(16,37,74,.72) 37%,transparent 50%)}
+.copy{max-width:36%}
+.copy p{max-width:33ch}
+footer{flex-wrap:wrap}
+@media(max-width:900px){
+.feature{min-height:0}
+.active img{width:100%;height:57vw;object-position:center 40%}
+.active a{padding-top:54vw}
+.copy{max-width:none}
+.feature:after{height:57.1vw;background:linear-gradient(0deg,#10254a 0%,transparent 24%)}
+}
