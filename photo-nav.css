@@ -49,50 +49,22 @@ h3{font-size:23px}
 .button:hover,.primary-nav .button:hover{background:rgba(253,116,13,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(13,29,49,.18)}
 .brand-family{position:relative;display:flex;align-items:center;gap:8px;flex-shrink:0}
 .brand-family .brand{display:block}
-.brand-family-toggle{border:1px solid currentColor;color:inherit;background:rgba(255,255,255,.1);border-radius:50%;width:25px;height:25px;flex-shrink:0;cursor:pointer;font:18px/1 Inter,Arial,sans-serif;transition:transform .25s}
-.brand-family-links{position:absolute;top:100%;left:0;width:360px;max-width:calc(100vw - 32px);padding-top:20px;display:grid;gap:12px;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-10px) scale(.94);transform-origin:top left;transition:opacity .2s,transform .35s cubic-bezier(.2,1.4,.4,1),visibility .2s}
-.brand-family.is-open .brand-family-links{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-.brand-family.is-open .brand-family-toggle{transform:rotate(45deg)}
-.brand-destination{display:block;padding:16px 20px;background:#fff;color:var(--brand-blue);border:1px solid transparent;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.2);text-decoration:none;transition:transform .25s}
-
-
-.brand-destination img{width:100%;height:auto;filter:none!important;object-fit:cover;display:block}
-.brand-destination>span{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;font-weight:600}
-@media(max-width:1100px){.brand-family{gap:5px}.brand-family-toggle{width:22px;height:22px}.primary-nav{gap:14px}.header-inner{gap:16px}}
+@media(max-width:1100px){.brand-family{gap:5px}.primary-nav{gap:14px}.header-inner{gap:16px}}
 @media(min-width:801px) and (max-width:950px){.brand-family .brand{width:145px}.primary-nav{gap:10px}.primary-nav .button{padding:12px}}
-@media(max-width:800px){.brand-family .brand{width:180px}.brand-family-links{width:310px;padding-top:14px}}
-@media(prefers-reduced-motion:reduce){.brand-family-links,.brand-family-toggle,.brand-destination{transition:none}}
+@media(max-width:800px){.brand-family .brand{width:180px}}
 
-/* Compact brand pop-outs and left-aligned navigation. */
 .header-inner{width:calc(100% - 48px);max-width:none;justify-content:flex-start}
 .primary-nav{margin-left:0;flex:1}
 .primary-nav>.button{margin-left:auto}
-.brand-family-links{width:180px;gap:8px}
-.brand-destination{padding:8px 10px;border-radius:12px}
-.brand-destination>span{margin-top:8px;font-size:10px}
-.brand-family-toggle{display:grid;place-items:center;padding:0;font-size:0;line-height:0}
-.brand-family-toggle:before{content:'';display:block;width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/10px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 10px no-repeat}
-@media(max-width:800px){.header-inner{width:92%;justify-content:space-between}.primary-nav{flex-basis:100%;flex-grow:0;margin-left:0}.primary-nav>.button{margin-left:0}.brand-family-links{width:155px}}
+@media(max-width:800px){.header-inner{width:92%;justify-content:space-between}.primary-nav{flex-basis:100%;flex-grow:0;margin-left:0}.primary-nav>.button{margin-left:0}}
 
 
 
-/* Geometrically centred plus, unnumbered menu and delayed pop-out dismissal. */
-.brand-family-toggle{position:relative;box-sizing:border-box}
-.brand-family-toggle:before{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/11px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 11px no-repeat}
 .primary-nav>a:not(.button):before{display:none;content:none}
 
-@media(prefers-reduced-motion:reduce){}
 
-/* Match pop-out edges to the visible photography artwork. */
 .brand-family{--brand-logo-width:240px}
 .brand-family .brand{width:var(--brand-logo-width)}
-.brand-family-links {
-  left: 0;
-  width: calc(var(--brand-logo-width) + 24px);
-}
-.brand-family-links .brand-destination { padding-inline: 12px; }
-.brand-family-links .brand-destination img { object-fit: contain; }
-.brand-destination{width:100%}
 
 @media(max-width:1100px){.brand-family{--brand-logo-width:200px}}
 @media(min-width:801px) and (max-width:950px){.brand-family{--brand-logo-width:145px}}
@@ -173,11 +145,11 @@ body .collateral-download[hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  body :is(.button, .gear-card, .brand-family-links, .brand-family-toggle, .brand-destination, .gallery-placeholder, .primary-nav a, .gallery-full-image) {
+  body :is(.button, .gear-card, .gallery-placeholder, .primary-nav a, .gallery-full-image) {
     transition: none;
   }
 
-  body :is(.gear-card, .brand-destination, .gallery-placeholder):hover {
+  body :is(.gear-card, .gallery-placeholder):hover {
     transform: none;
   }
 }
@@ -302,7 +274,7 @@ body :is(button, a.button, a.collateral-download):focus-visible {
 .site-arrow--external { transform: rotate(45deg); }
 
 :where(.hero, .current-competition, .collateral-dialog, .card.active) { --arrow-color: #fff; }
-.brand-family-links, :is(button, a.button, a.collateral-download) { --arrow-color: #183b78; }
+:is(button, a.button, a.collateral-download) { --arrow-color: #183b78; }
 
 :where(.about-round-list, .about-equipment-guide) summary { list-style: none; padding-inline-end: 30px; position: relative; }
 :where(.about-round-list, .about-equipment-guide) summary::-webkit-details-marker { display: none; }
@@ -329,11 +301,6 @@ body :is(button, a.button, a.collateral-download):focus-visible {
     inset 0 -2px 4px rgb(13 29 49 / 9%), 3px 5px 9px rgb(13 29 49 / 20%);
 }
 .site-icon { display: block; width: 18px; height: 18px; fill: currentColor; }
-.brand-family-toggle { border-radius: 28%; }
-.brand-family-toggle::before {
-  background: linear-gradient(currentColor,currentColor) center / 11px 2px no-repeat,
-    linear-gradient(currentColor,currentColor) center / 2px 11px no-repeat;
-}
 
 a:not(.button, .collateral-download) .site-arrow { display: none; }
 

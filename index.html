@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self'; style-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self'; style-src 'self'; script-src 'self'; frame-src https://www.google.com; form-action 'none'; upgrade-insecure-requests">
 <title>Kloppers Club | Explore our clubs</title>
 <meta name="description" content="Explore Kloppers Club. Enter photography competitions, browse galleries and discover the clubs coming next.">
 <link rel="canonical" href="https://kloppersclub.co.za/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
 <link rel="stylesheet" href="club-hub.css">
+<link rel="stylesheet" href="stores.css">
+<script defer src="stores.js"></script>
 </head>
 <body>
 <header>
 <div class="brand" aria-label="Kloppers Club"><span><img src="assets/kloppers-logo.webp" alt="Kloppers"></span>Club</div>
-<a href="https://kloppers.co.za/">Shop Kloppers <span aria-hidden="true">↗</span></a>
+<a href="#stores">Find a store</a>
 </header>
 <main>
 <section class="intro">
@@ -37,6 +39,61 @@
 <li class="future"><b>04</b>Coming soon</li>
 <li class="future"><b>05</b>Coming soon</li>
 </ol>
+<section class="shopping" aria-labelledby="shop-title">
+<h2 id="shop-title">Shop online<span>.</span></h2>
+<div class="pair">
+<article>
+<a class="preview" href="https://kloppers.co.za/">
+<img loading="lazy" width="1363" height="593" src="assets/shop0.jpg" alt="Kloppers online store preview">
+<h3>kloppers.co.za <span aria-hidden="true">↗</span></h3></a>
+<nav aria-label="Kloppers departments">
+<a href="https://kloppers.co.za/product-category/photography-and-optics/">Photography &amp; optics</a>
+<a href="https://kloppers.co.za/product-category/household-appliances/">Appliances</a>
+<a href="https://kloppers.co.za/product-category/computers-and-electronics/">Computers &amp; electronics</a>
+</nav></article>
+<article>
+<a class="preview" href="https://klopperssport.co.za/">
+<img loading="lazy" width="1363" height="593" src="assets/shop1.jpg" alt="Kloppers Sport online store preview">
+<h3>klopperssport.co.za <span aria-hidden="true">↗</span></h3></a>
+<nav aria-label="Kloppers Sport departments">
+<a href="https://klopperssport.co.za/shop/running/">Running</a>
+<a href="https://klopperssport.co.za/shop/fitness-and-training/">Fitness &amp; training</a>
+<a href="https://klopperssport.co.za/shop/cricket/">Cricket</a>
+<a href="https://klopperssport.co.za/shop/rugby/">Rugby</a>
+<a href="https://klopperssport.co.za/shop/padel/">Padel</a>
+</nav></article>
+</div>
+<p class="caption">Website previews from 12 December 2026. Visit each shop for current offers.</p>
+</section>
+<section id="stores" aria-labelledby="find-title">
+<h2 id="find-title">Find a store<span>.</span></h2>
+<div class="locator">
+<div class="details">
+<label for="branch">Choose a store</label>
+<select id="branch" disabled>
+<optgroup label="Kloppers">
+<option data-phone="051 400 5500" data-address="Loch Logan Waterfront, Henry Street, Bloemfontein, 9300">Kloppers Bloemfontein</option>
+<option data-phone="044 802 3900" data-address="Enterprise Road, Pacaltsdorp Industrial, George, 6530">Kloppers George</option>
+<option data-phone="041 394 2900" data-address="17th Quarter Shopping Centre, 17th Avenue, Gqeberha, 6070">Kloppers Gqeberha</option>
+<option data-phone="044 302 7800" data-address="54 Main Street, Knysna, 6571">Kloppers Knysna</option>
+<option data-phone="012 051 4200" data-address="Castle Gate Lifestyle Centre, Koedoesnek Avenue, Erasmus Park, Pretoria, 0181">Kloppers Pretoria</option>
+</optgroup>
+<optgroup label="Kloppers Sport">
+<option data-phone="021 851 4658" data-address="Shop 1, Somerset Décor Centre, Jigger Avenue, The Triangle Somerset Mall, Somerset West, 7137">Kloppers Sport Somerset West</option>
+<option data-phone="021 883 2049" data-address="Shop 1, Checkers Centre, Dorp Street, Stellenbosch, 7600">Kloppers Sport Stellenbosch</option>
+</optgroup>
+</select>
+<div aria-live="polite" aria-atomic="true">
+<h3 id="store-name"></h3>
+<address id="address"></address>
+<a id="phone"></a>
+</div>
+<a id="maps" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+</div>
+<iframe title="Store location" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<noscript><a href="https://kloppers.co.za/store-finder/">Find Kloppers stores</a> · <a href="https://klopperssport.co.za/store-finder/">Find Kloppers Sport stores</a></noscript>
+</section>
 </main>
 <footer><a href="https://www.pexels.com/photo/diverse-group-of-photographers-with-cameras-outdoors-31393068/">Photo by Matheus Bertelli · Canon EOS R</a><span>© Kloppers Club</span><a href="photography/privacy.html">Privacy</a><a href="photography/terms.html">Website terms</a></footer>
 </body></html>

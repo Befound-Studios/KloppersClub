@@ -39,28 +39,6 @@ window.addEventListener('resize', updateHeaderTone);
 window.addEventListener('load', updateHeaderTone);
 updateHeaderTone();
 
-const brandFamily = document.querySelector('.brand-family');
-const brandToggle = document.querySelector('.brand-family-toggle');
-brandToggle.addEventListener('click', () => {
-  const open = brandToggle.getAttribute('aria-expanded') !== 'true';
-  brandToggle.setAttribute('aria-expanded', String(open));
-  brandFamily.classList.toggle('is-open', open);
-});
-document.addEventListener('click', event => {
-  if (!brandFamily.contains(event.target)) {
-    brandFamily.classList.remove('is-open');
-    brandToggle.setAttribute('aria-expanded', 'false');
-  }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && brandFamily.classList.contains('is-open')) {
-    brandToggle.focus();
-    brandFamily.classList.remove('is-open');
-    brandToggle.setAttribute('aria-expanded', 'false');
-  }
-});
-
-
 const siteMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const reveals = [
