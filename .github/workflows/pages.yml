@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir public
           test -z "$(find assets -type l -print)"
-          cp -R assets photography *.html *.js *.css sitemap.xml robots.txt CNAME public/
+          cp -R assets photography *.html *.js *.css sitemap.xml robots.txt favicon.ico favicon.svg CNAME public/
           test -s public/index.html
           grep -Fxq kloppersclub.co.za public/CNAME
           for f in public/*.html public/photography/*.html; do
