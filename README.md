@@ -1,5 +1,5 @@
 # Kloppers Club
 
-Standalone photography competition website for https://kloppersclub.co.za/.
+The directory at index.html links to the Photography club. Its pages live in photography/, with shared assets, JavaScript and CSS at the root. Edit photography/home.html for the Photography homepage and photography/galleries.html for gallery entries.
 
-Edit index.html for the homepage and galleries.html for gallery entries. The homepage reads the local gallery through latest-gallery.js. Keep home.html as the compatibility redirect. Publish the main branch from the repository root. Keep CNAME and sitemap.xml aligned with the public domain.
+Production is hosted on xneelo. Upload changed public files to the corresponding paths under public_html. Keep .htaccess in the root for the extensionless /photography/home route and old bookmarks. The GitHub Pages workflow does not publish to xneelo.
