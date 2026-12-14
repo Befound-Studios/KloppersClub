@@ -37,3 +37,37 @@
     };
   });
 })();
+
+/* Kloppers Club click light */
+(() => {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  if (!Element.prototype.animate) return;
+  const glow = document.createElement('div');
+  glow.setAttribute('aria-hidden', 'true');
+  Object.assign(glow.style, {
+    position: 'fixed', width: '88px', height: '88px', zIndex: '2147483647',
+    pointerEvents: 'none', borderRadius: '50%', opacity: '0',
+    background: 'radial-gradient(circle, rgba(255,173,76,.54), rgba(255,119,20,.32) 25%, rgba(255,119,20,.12) 48%, transparent 72%)'
+  });
+  let pulse;
+  function clear() {
+    if (pulse) pulse.cancel();
+    glow.remove();
+  }
+  enabled.addEventListener('change', clear);
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pointerdown', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    clear();
+    glow.style.left = (event.clientX - 44) + 'px';
+    glow.style.top = (event.clientY - 44) + 'px';
+    document.body.appendChild(glow);
+    pulse = glow.animate([
+      { opacity: .65, transform: 'scale(.34)' },
+      { opacity: 1, transform: 'scale(.64)', offset: .2 },
+      { opacity: 0, transform: 'scale(1)' }
+    ], { duration: 420, easing: 'ease-out' });
+    pulse.onfinish = () => glow.remove();
+  }, { capture: true, passive: true });
+})();
