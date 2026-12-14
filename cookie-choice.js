@@ -1,4 +1,12 @@
 (() => {
+  // Both containers share the consent defaults and gtag initialisation in the page head.
+  const containerUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-PQ86K4PC';
+  if (!Array.from(document.scripts).some(script => script.src === containerUrl)) {
+    const container = document.createElement('script');
+    container.async = true;
+    container.src = containerUrl;
+    document.head.appendChild(container);
+  }
   const panel = document.createElement('section');
   panel.id = 'kc-consent';
   panel.setAttribute('aria-label', 'Analytics cookies');
