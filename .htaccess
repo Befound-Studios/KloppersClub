@@ -1,4 +1,5 @@
 RewriteEngine On
+RewriteRule ^(?:(?:before-club-tag|prior-photos|previous-menu|club-tag)/(?:photography/)?(?:competitions\.html|photo-nav\.css)|club-tag\.zip)$ - [G,L,NC]
 RewriteRule ^home(?:\.html)?$ /photography/home [R=301,L]
 RewriteRule ^(about|competitions|contact|copyright|delivery|enter|galleries|privacy|terms|voting|winners)\.html$ /photography/$1.html [R=301,L]
 RewriteRule ^photography/?$ /photography/home [R=302,L]
