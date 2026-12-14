@@ -309,8 +309,33 @@ body #primary-nav > a.button[href="enter.html"] {
 /* Photography navigation */
 #primary-nav > a {text-decoration:none;transform-origin:center}
 #primary-nav > a:not(.button):is(:hover,:focus-visible) {color:#183b78}
-.site-header:not(.is-light) #primary-nav > a:not(.button):is(:hover,:focus-visible) {
-  background:#fff;border-radius:8px;box-shadow:0 0 0 4px #fff;
+/* Floating photography menu */
+.site-header {
+  top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:min(1100px,92%);border:1px solid rgba(255,255,255,.24);
+  border-radius:48px;box-shadow:0 8px 24px rgba(13,29,49,.14);
+}
+.site-header .header-inner {width:100%;min-height:76px;padding:2px 15px 2px 30px;gap:clamp(18px,3vw,44px)}
+.site-header .brand-family .brand {width:clamp(144px,15vw,166px)}
+body .site-header .brand-family .brand img {width:100%}
+.site-header #primary-nav {gap:clamp(14px,2vw,28px)}
+.site-header #primary-nav > a:not(.button) {background:transparent;box-shadow:none}
+.site-header:not(.is-light) #primary-nav > a:not(.button,[aria-current]):is(:hover,:focus-visible) {color:#9fd4ff}
+.site-header #primary-nav > a:not(.button)[aria-current="page"] {color:var(--brand-orange)}
+@media (min-width:801px) and (max-width:1000px) {
+  .site-header {width:96%}
+  .site-header .header-inner {gap:16px;padding-inline:20px 10px}
+  .site-header #primary-nav {gap:13px}
+  body .site-header #primary-nav .button {padding-inline:14px!important}
+}
+@media (max-width:800px) {
+  .site-header {top:max(10px,env(safe-area-inset-top));width:calc(100% - 28px);border-radius:34px}
+  .site-header .header-inner {min-height:66px;padding:3px 12px 3px 20px;gap:8px}
+  .site-header .brand-family .brand {width:min(145px,42vw)}
+  .site-header #primary-nav {gap:0;padding:0 8px 10px 0}
+  .site-header:has(.is-open) {border-radius:26px}
+  body .site-header .menu-toggle {background:transparent!important;box-shadow:none!important;color:inherit!important}
+  body .site-header .menu-toggle:focus-visible {outline:2px solid var(--brand-orange)!important}
 }
 #primary-nav > a:not(.button)[aria-current="page"] {color:var(--brand-orange)}
 body #primary-nav > a.button[href="enter.html"]:not([aria-current]):is(:hover,:focus-visible) {background:#183b78 !important}
