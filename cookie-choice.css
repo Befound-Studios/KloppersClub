@@ -1,0 +1,7 @@
+#kc-settings{background:transparent;color:inherit;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+#kc-consent:not([hidden]){display:block;position:fixed;z-index:2147483646;bottom:16px;left:16px;box-sizing:border-box;width:min(410px,calc(100% - 32px));padding:18px;background:white;color:#10233d;border-radius:14px;border-bottom:4px solid #fd740d;box-shadow:0 5px 30px #10233d44;font:15px/1.45 Arial,sans-serif;text-align:left}
+#kc-consent p{margin:0 0 12px;color:inherit;font:inherit}
+#kc-consent a{color:#183b78;text-decoration:underline}
+#kc-consent div{display:flex;gap:8px}
+#kc-consent button{flex:1;cursor:pointer;border:none;border-radius:22px;padding:10px 4px;min-height:44px;background:#183b78;color:white;font:bold 14px Arial,sans-serif}
+#kc-consent button:is(:hover,:focus-visible){background:#10233d;outline:2px solid #fd740d}
