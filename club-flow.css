@@ -19,13 +19,6 @@
     animation:kc-settle 650ms cubic-bezier(.2,.7,.3,1) backwards
   }
   @keyframes kc-settle { from {scale:1.035;filter:blur(2px)} }
-  :is(.site-header,body>header).kc-await::after {
-    content:"";pointer-events:none;position:absolute;inset:auto 8% -3px;
-    height:3px;border-radius:4px;transform-origin:left;
-    background:linear-gradient(90deg,#fd740d,#ffab55,#fd740d);
-    animation:kc-load 3s cubic-bezier(.12,.65,.18,1) both
-  }
-  @keyframes kc-load {from {transform:scaleX(.04)} to {transform:scaleX(.94)}}
 }
 @media (prefers-reduced-motion:reduce) { @view-transition { navigation:none } }
 
@@ -88,3 +81,32 @@ body .gallery-page .gallery-filters .gallery-reset:is(:hover,:focus-visible) {
   .gallery-page .gallery-filters select {font-size:16px}
 }
 @media(max-width:580px){.gallery-page .gallery-filters {grid-template-columns:1fr}}
+
+/* Shared bottom progress line. No layout shift or pointer interception. */
+@media (scripting:enabled) {
+  html:not(.kc-ready)::after,html.kc-busy::after,
+  html.kc-busy #gallery-lightbox[open]::after {
+    content:"";position:fixed;inset:auto 0 0;height:3px;z-index:2147483647;
+    pointer-events:none;transform-origin:left;background:#fd740d;
+    box-shadow:0 0 6px #fd740d66;opacity:0;
+    animation:kc-progress 18s .3s cubic-bezier(.1,.78,.15,1) forwards
+  }
+  html.kc-ready:not(.kc-busy)::after {
+    content:"";position:fixed;inset:auto 0 0;height:3px;z-index:2147483647;
+    pointer-events:none;background:#fd740d;opacity:0
+  }
+  html.kc-done:not(.kc-busy)::after {animation:kc-finish .28s ease-out both}
+  html.kc-busy:has(#gallery-lightbox[open])::after {display:none}
+  html.kc-ready #gallery-loading {position:fixed;inset:auto auto 0 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
+  @keyframes kc-progress {
+    0% {opacity:1;transform:scaleX(.05)}
+    14% {opacity:1;transform:scaleX(.78)}
+    99% {opacity:1;transform:scaleX(.98)}
+    100% {opacity:0;transform:scaleX(1)}
+  }
+  @keyframes kc-finish {from {opacity:1} to {opacity:0}}
+  @media (prefers-reduced-motion:reduce) {
+    @keyframes kc-progress {0%,99%{opacity:.9}100%{opacity:0}}
+    html.kc-done:not(.kc-busy)::after {animation:none}
+  }
+}
