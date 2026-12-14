@@ -38,21 +38,30 @@
   });
 })();
 
-/* Kloppers Club click light */
+/* Kloppers Club click rays */
 (() => {
   const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
   if (!Element.prototype.animate) return;
-  const glow = document.createElement('div');
-  glow.setAttribute('aria-hidden', 'true');
-  Object.assign(glow.style, {
-    position: 'fixed', width: '88px', height: '88px', zIndex: '2147483647',
-    pointerEvents: 'none', borderRadius: '50%', opacity: '0',
-    background: 'radial-gradient(circle, rgba(255,173,76,.54), rgba(255,119,20,.32) 25%, rgba(255,119,20,.12) 48%, transparent 72%)'
+  const ns = 'http://www.w3.org/2000/svg';
+  const rays = document.createElementNS(ns, 'svg');
+  rays.setAttribute('aria-hidden', 'true');
+  rays.setAttribute('viewBox', '0 0 40 40');
+  Object.assign(rays.style, {
+    position: 'fixed', width: '40px', height: '40px', zIndex: '2147483647',
+    pointerEvents: 'none', transformOrigin: 'center'
   });
+  for (const [stroke, width] of [['white', 4], ['#0b0b43', 2]]) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M3 20h6M8 8l4.3 4.3M20 3v6M32 8l-4.3 4.3M37 20h-6');
+    path.setAttribute('stroke', stroke);
+    path.setAttribute('stroke-width', width);
+    path.setAttribute('stroke-linecap', 'round');
+    rays.appendChild(path);
+  }
   let pulse;
   function clear() {
     if (pulse) pulse.cancel();
-    glow.remove();
+    rays.remove();
   }
   enabled.addEventListener('change', clear);
   window.addEventListener('pagehide', clear);
@@ -60,15 +69,15 @@
     if (!enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
     if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     clear();
-    glow.style.left = (event.clientX - 44) + 'px';
-    glow.style.top = (event.clientY - 44) + 'px';
-    document.body.appendChild(glow);
-    pulse = glow.animate([
+    rays.style.left = (event.clientX - 20) + 'px';
+    rays.style.top = (event.clientY - 20) + 'px';
+    (event.target.closest('dialog[open]') || document.body).appendChild(rays);
+    pulse = rays.animate([
       { opacity: .65, transform: 'scale(.34)' },
       { opacity: 1, transform: 'scale(.64)', offset: .2 },
       { opacity: 0, transform: 'scale(1)' }
-    ], { duration: 420, easing: 'ease-out' });
-    pulse.onfinish = () => glow.remove();
+    ], { duration: 320, easing: 'ease-out' });
+    pulse.onfinish = () => rays.remove();
   }, { capture: true, passive: true });
 })();
 

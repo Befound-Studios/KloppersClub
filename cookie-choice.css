@@ -8,12 +8,16 @@
 #kc-consent button:is(:hover,:focus-visible){background:#10233d;outline:2px solid #fd740d}
 /* Kloppers Club pointer */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
-  html,body {cursor:url("/club-arrow.svg") 2 2, auto}
+  html,body {cursor:url("/club-arrow.svg?v=2") 3 3, auto}
   :where(p,address,blockquote,figcaption,pre,code) {cursor:text}
-  :is(a[href],button:enabled,summary,[role="button"],label[for],#kc-settings,#kc-consent button):not([aria-disabled="true"]) {
-    cursor:url("/club-action.svg") 2 2, pointer !important
+  :is(a[href],button:enabled,summary,[role="button"],label[for]):not([aria-disabled="true"]) {
+    cursor:url("/club-action.svg?v=2") 12 2, pointer !important
   }
   :is(a[href],button:enabled,[role="button"]) :is(p,span,svg,path,img,h2,h3,figcaption) {cursor:inherit}
   input,textarea,[contenteditable="true"] {cursor:auto}
-  select:enabled {cursor:url("/club-action.svg") 2 2, pointer}
+  select:enabled {cursor:url("/club-action.svg?v=2") 12 2, pointer}
+  button.gallery-full-image:enabled:not([aria-disabled="true"]) {
+    cursor:url("/club-zoom.svg") 13 13, zoom-in !important
+  }
+  html.kc-busy,html.kc-busy body {cursor:url("/club-wait.svg") 16 16, progress}
 }
