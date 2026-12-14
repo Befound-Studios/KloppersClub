@@ -85,16 +85,16 @@ body h2,body .competition-preview-prize{font-family:Montserrat,Inter,Arial,sans-
 
 /* Site-wide text button standard; preserve icon-only controls and existing colours. */
 :root{--button-label-size:14px;--button-label-weight:600;--button-label-line-height:1.4}
-body :is(.button,button.menu-toggle,.gallery-mode button,.gallery-full-image,.gallery-reset,.collateral-download){
+body :is(.button,button.menu-toggle,.gallery-mode button,.gallery-full-image,.gallery-reset){
 font-family:Inter,Arial,sans-serif!important;font-size:var(--button-label-size)!important;font-weight:var(--button-label-weight)!important;line-height:var(--button-label-line-height)!important;letter-spacing:0!important;text-align:center!important;vertical-align:middle;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px;box-sizing:border-box;
 }
-body :is(.button,.gallery-mode button,.gallery-full-image,.collateral-download){min-height:48px;padding:12px 22px!important}
+body :is(.button,.gallery-mode button,.gallery-full-image){min-height:48px;padding:12px 22px!important}
 body .menu-toggle{min-height:44px;padding:10px 18px!important}
 @media (width > 800px){body .site-header button.menu-toggle{display:none!important;visibility:hidden!important}}
 body .campaign-actions{align-items:stretch;justify-content:center}
 body .campaign-actions>.button{margin-block:0}
 body .gallery-reset{min-height:44px}
-body .collateral-download[hidden]{display:none!important}
+
 
 .kloppers-blue-heading {
   color: #183b78;
@@ -104,12 +104,12 @@ body .collateral-download[hidden]{display:none!important}
 .campaign-print { transform-origin: center top; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.button, .gallery-full-image, .gallery-lightbox-step, .collateral-download) {
+  :is(.button, .gallery-full-image, .gallery-lightbox-step) {
     transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :is(.button, .gallery-full-image, .gallery-lightbox-step, .collateral-download):hover:not(:disabled) {
+    :is(.button, .gallery-full-image, .gallery-lightbox-step):hover:not(:disabled) {
       transform: translateY(-2px);
     }
 
@@ -126,7 +126,7 @@ body .collateral-download[hidden]{display:none!important}
     
   }
 
-  :is(.button, .gallery-full-image, .gallery-lightbox-step, .collateral-download):active:not(:disabled) {
+  :is(.button, .gallery-full-image, .gallery-lightbox-step):active:not(:disabled) {
     transform: scale(.985);
   }
 }
@@ -211,7 +211,7 @@ body .collateral-download[hidden]{display:none!important}
 }
 
 /* A shared bevel and contact shadow for links and native buttons. */
-body :is(button, a.button, a.collateral-download) {
+body :is(button, a.button) {
   --raised-button-shadow: inset 0 2px 2px rgb(255 255 255 / 46%),
     inset 0 -2px 3px rgb(13 29 49 / 15%),
     -2px -2px 6px rgb(255 255 255 / 18%),
@@ -224,7 +224,7 @@ body :is(button, a.button, a.collateral-download) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body :is(button, a.button, a.collateral-download):hover:not(:disabled) {
+  body :is(button, a.button):hover:not(:disabled) {
     --raised-button-shadow: inset 0 2px 2px rgb(255 255 255 / 52%),
       inset 0 -2px 3px rgb(13 29 49 / 15%),
       -2px -2px 7px rgb(255 255 255 / 22%),
@@ -232,13 +232,13 @@ body :is(button, a.button, a.collateral-download) {
   }
 }
 
-body :is(button, a.button, a.collateral-download):active:not(:disabled),
+body :is(button, a.button):active:not(:disabled),
 body button[aria-pressed="true"] {
   --raised-button-shadow: inset 2px 3px 5px rgb(13 29 49 / 24%),
     inset -1px -1px 3px rgb(255 255 255 / 28%);
 }
 
-body :is(button, a.button, a.collateral-download):focus-visible {
+body :is(button, a.button):focus-visible {
   box-shadow: inset 0 -5px 10px rgb(24 59 120 / 35%), var(--raised-button-shadow) !important;
 }
 
@@ -268,8 +268,8 @@ body :is(button, a.button, a.collateral-download):focus-visible {
   clip-path:polygon(0 12%,20% 12%,45% 50%,20% 88%,0 88%,24% 50%,0 12%,35% 0,61% 0,92% 50%,61% 100%,35% 100%,65% 50%,35% 0);
 }
 
-:where(.hero, .current-competition, .collateral-dialog, .card.active) { --arrow-color: #fff; }
-:is(button, a.button, a.collateral-download) { --arrow-color: #183b78; }
+:where(.hero, .current-competition, .card.active) { --arrow-color: #fff; }
+:is(button, a.button) { --arrow-color: #183b78; }
 
 :where(.about-round-list, .about-equipment-guide) summary { list-style: none; padding-inline-end: 30px; position: relative; }
 :where(.about-round-list, .about-equipment-guide) summary::-webkit-details-marker { display: none; }
@@ -297,7 +297,7 @@ body :is(button, a.button, a.collateral-download):focus-visible {
 }
 .site-icon { display: block; width: 18px; height: 18px; fill: currentColor; }
 
-a:not(.button, .collateral-download) .site-arrow { display: none; }
+a:not(.button) .site-arrow { display: none; }
 
 body #primary-nav > a.button[href="enter.html"] {
   background: var(--brand-orange) !important;
