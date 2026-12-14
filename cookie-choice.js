@@ -71,3 +71,9 @@
     pulse.onfinish = () => glow.remove();
   }, { capture: true, passive: true });
 })();
+
+(() => {
+  const flow = document.createElement('script');
+  flow.src = '/club-flow.js';
+  document.head.appendChild(flow);
+})();

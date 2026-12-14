@@ -1,0 +1,90 @@
+/* Keep the glass header fixed while the page underneath changes. */
+@view-transition { navigation:auto }
+@media (prefers-reduced-motion:no-preference) {
+  :root::view-transition-group(root) { animation-duration:380ms }
+  :root::view-transition-old(root) { animation:kc-out 180ms ease-in both }
+  :root::view-transition-new(root) { animation:kc-in 380ms cubic-bezier(.2,.72,.24,1) both }
+  :root::view-transition-group(photography-header) { animation-duration:250ms; z-index:3 }
+  :root::view-transition-old(photography-header) { animation:kc-dim 250ms ease both }
+  :root::view-transition-new(photography-header) { animation:kc-light 250ms ease both }
+  @keyframes kc-out { to {opacity:0;transform:translateY(-12px)} }
+  @keyframes kc-in { from {opacity:0;transform:translateY(12px)} }
+  @keyframes kc-dim { to {opacity:0} }
+  @keyframes kc-light { from {opacity:0} }
+  body .site-header #primary-nav > a {
+    transition:color 250ms ease,transform 160ms ease,background-color 250ms ease
+  }
+  :is(.gallery-placeholder-art,.winner-feature-photo,.about-hero,.campaign-print) img,
+  img:is(.gallery-placeholder-photo,.winner-feature-photo) {
+    animation:kc-settle 650ms cubic-bezier(.2,.7,.3,1) backwards
+  }
+  @keyframes kc-settle { from {scale:1.035;filter:blur(2px)} }
+  :is(.site-header,body>header).kc-await::after {
+    content:"";pointer-events:none;position:absolute;inset:auto 8% -3px;
+    height:3px;border-radius:4px;transform-origin:left;
+    background:linear-gradient(90deg,#fd740d,#ffab55,#fd740d);
+    animation:kc-load 3s cubic-bezier(.12,.65,.18,1) both
+  }
+  @keyframes kc-load {from {transform:scaleX(.04)} to {transform:scaleX(.94)}}
+}
+@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none } }
+
+/* Keep the original size hierarchy at each breakpoint. */
+.site-header #primary-nav > a:not(.button) {font-size:17px}
+body .site-header #primary-nav > a.button,body .site-header button.menu-toggle {font-size:16px!important}
+@media(max-width:1100px){.site-header #primary-nav > a:not(.button){font-size:16px}}
+@media(max-width:950px){.site-header #primary-nav > a:not(.button){font-size:15px}}
+@media(min-width:801px) and (max-width:890px) {
+  body .site-header .header-inner{gap:12px;padding-inline:16px 9px}
+  body .site-header .brand-family .brand{width:125px}
+  body .site-header #primary-nav{gap:10px}
+  body .site-header #primary-nav > a.button{padding-inline:10px!important}
+}
+@media(max-width:800px){.site-header #primary-nav > a:not(.button){font-size:19px}}
+
+/* Gallery filters */
+.gallery-page .gallery-filters label{color:#183b78;font-size:14px;font-weight:600;padding:0}
+.gallery-page .gallery-filters select {
+  width:100%;min-width:0;min-height:48px;margin-top:7px;
+  padding:11px 40px 11px 18px;border-radius:28px;
+  background-color:#f6f8fc;background-position:right 18px center;
+  border:1px solid #dce4f0;color:#183b78;
+  font:500 15px/1.5 Inter,Arial,sans-serif;
+  box-shadow:none;text-overflow:ellipsis
+}
+.gallery-page .gallery-filters select:hover {border-color:#829bc1;background-color:#fff}
+.gallery-page .gallery-filters select:focus {
+  outline:2px solid #fd740d;outline-offset:2px;background-color:#fff;box-shadow:none
+}
+body .gallery-page .gallery-filters .gallery-reset {
+  min-height:48px;padding:11px 21px;border-radius:26px;
+  color:#183b78!important;background:transparent!important;
+  border:1px solid #fd740d!important;box-shadow:none!important
+}
+body .gallery-page .gallery-filters .gallery-reset:is(:hover,:focus-visible) {
+  background:#fff1e6!important;outline:2px solid #fd740d!important;outline-offset:2px
+}
+@supports (appearance:base-select) {
+  @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+    .gallery-page .gallery-filters select,
+    .gallery-page .gallery-filters select::picker(select) {appearance:base-select}
+    .gallery-page .gallery-filters select {display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+    .gallery-page .gallery-filters select::picker-icon {display:none}
+    .gallery-page .gallery-filters select::picker(select) {
+      margin-block:7px;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);
+      padding:6px;border:1px solid #dce4f0;border-radius:20px;
+      box-shadow:0 12px 34px #10254a20;max-height:min(340px,48vh);
+      color:#183b78;font:500 15px/1.4 Inter,Arial,sans-serif
+    }
+    .gallery-page .gallery-filters option {padding:10px 14px;border-radius:14px;cursor:pointer}
+    .gallery-page .gallery-filters option:checked {background:#fff1e6;color:#10254a}
+    .gallery-page .gallery-filters option::checkmark {color:#d45a00}
+    .gallery-page .gallery-filters option:is(:hover,:focus-visible) {background:#183b78;color:#fff}
+  }
+}
+@media(max-width:900px) {
+  .gallery-page .gallery-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .gallery-page .gallery-filters .gallery-reset {grid-column:1/-1}
+  .gallery-page .gallery-filters select {font-size:16px}
+}
+@media(max-width:580px){.gallery-page .gallery-filters {grid-template-columns:1fr}}
