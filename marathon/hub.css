@@ -1,11 +1,15 @@
-ol .km-club{min-height:clamp(260px,29vw,370px);background:#0b1d39}
-ol .km-club img{object-position:left 22%;width:46%;left:auto;right:0;height:100%;object-fit:cover;object-position:left top;transform:none}
-ol .km-club:after{background:linear-gradient(90deg,#091c38 5%,#091c38 50%,#091c3800 78%)}
-ol .km-club a:hover img{transform:scale(1.035)}
-ol .km-club .copy{max-width:56%}
-ol .future{grid-column:auto}
-@media(min-width:801px){main ol[aria-label="Kloppers clubs"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){ol .km-club .copy{max-width:100%}ol .km-club:after{background:linear-gradient(90deg,#091c38 8%,#091c38c9 48%,transparent),linear-gradient(0deg,#091c38ad,transparent)}}
-ol .km-club img{left:54%;width:95%;height:100%;object-position:left 6%;right:auto}
-ol .km-club:after{background:linear-gradient(90deg,#091c38 54%,transparent 72%)}
-@media(max-width:700px){ol .km-club:after{background:linear-gradient(90deg,#091c38 15%,#091c38dc 54%,transparent),linear-gradient(0deg,#091c38b5,transparent)}}
+/* Give both live club features an equal share of the two full-width rows. */
+main ol[aria-label="Kloppers clubs"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);align-items:stretch}
+ol .feature.active{grid-column:1/-1;width:100%;min-height:clamp(336px,36vw,516px);background:#10254a}
+ol .feature.active .copy{max-width:40%}
+ol .feature.active .copy p{max-width:34ch}
+ol .km-club img{left:46%;width:113%;height:100%;object-fit:cover;object-position:left 6%;right:auto}
+ol .km-club:after{background:linear-gradient(90deg,#10254a 46%,transparent 64%)}
+ol .future{grid-column:span 1}
+@media(max-width:900px){
+ ol .feature.active{min-height:0}
+ ol .feature.active .copy{max-width:none}
+ ol .km-club img{left:0;width:208%;max-width:none;height:57vw;object-position:left 5%}
+ ol .km-club:after{height:57.1vw;background:linear-gradient(0deg,#10254a 0%,transparent 24%)}
+}
+@media(max-width:760px){ol .future{grid-column:1/-1}}

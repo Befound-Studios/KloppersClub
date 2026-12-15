@@ -72,7 +72,6 @@ main p a:not(.btn,.more):hover{color:#ae4200}
 .site-footer{background:#0d1d31;color:white;padding:32px 0;font:14px/1.6 Inter,Arial,sans-serif}
 .site-footer .wrap{display:block;width:min(1200px,90%)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
-.footer-logo img{display:block;width:240px;max-width:100%;height:auto}
 .site-footer nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:28px}
 .site-footer nav a,.site-footer nav #kc-settings{font:inherit;color:inherit;text-decoration:none}
 .credit{font-size:12px;color:#b5bfca;margin:28px 0 0}
@@ -92,6 +91,21 @@ main p a:not(.btn,.more):hover{color:#ae4200}
  .strip a{font-size:14px;padding:10px 12px}
  .row{gap:16px}.race{min-width:0}
  td a{padding:6px 8px;font-size:13px}
- .footer-logo img{width:210px}.routes b{font-size:13px;gap:5px;padding:10px 4px}
+ .routes b{font-size:13px;gap:5px;padding:10px 4px}
 }
 @media(max-width:380px){.bar .btn,.menu{padding-inline:7px;font-size:13px}}
+
+/* Reuse the header wordmark without the event year or a coloured panel. */
+.site-footer .footer-logo,.site-footer .footer-logo .word,.site-footer .footer-logo .word span{color:#fff;background:transparent}
+.site-footer .footer-logo .word{font-size:clamp(26px,3vw,38px);letter-spacing:-.055em}
+.site-footer .footer-logo{display:inline-block;padding-right:6px}
+#current-race[hidden],#future-race[hidden],header [data-enter][hidden]{display:none!important}
+.race-choice{display:grid;gap:7px;max-width:490px;margin:24px 0 16px}
+.race-choice label{font-size:15px;font-weight:700}
+.race-choice select{width:100%;min-width:0;height:52px;padding:0 10px;font-size:16px;font-weight:bold;background:white;border:1px solid #9ca7b8;border-left:5px solid var(--orange);border-radius:0}
+.future-month h2{font-size:26px}
+.blank-dates{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:15px}
+.blank-dates span{height:clamp(24px,3vw,40px);background:#eff2f6}
+.blank-dates b{padding:6px 0}
+@media(max-width:980px){.bar:has([data-enter][hidden]) .menu{margin-left:auto}}
+@media(max-width:400px){.race-choice select{font-size:14px;padding:0 4px}}

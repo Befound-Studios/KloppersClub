@@ -61,7 +61,7 @@ if ('IntersectionObserver' in window && motionOK.matches) {
       });
     }
   }, {threshold:0});
-  document.querySelectorAll('main > section,main > .strip,footer .footer-inner').forEach(el=>reveal.observe(el));
+  document.querySelectorAll(' main > section,main > div > section,main > .strip,footer .footer-inner').forEach(el=>reveal.observe(el));
 }
 
 // A short, direction-aware trail. Only redraw while the mouse is moving.
@@ -117,4 +117,28 @@ if (fineMouse.matches && motionOK.matches) {
     strokes.push({x,y,t,a:Math.atan2(dy,dx),len:Math.min(100,20+speed*32)});
     if(!frame)frame=requestAnimationFrame(draw);
   },{passive:true});
+}
+
+if ($('race-select')) {
+  const picker = $('race-select');
+  const instructions = $('race-help').textContent;
+  const register = document.querySelector('header [data-enter]');
+  function switchRace() {
+    const soon = picker.value === 'upcoming';
+    $('current-race').hidden = soon;
+    $('future-race').hidden = !soon;
+    register.hidden = soon;
+    $('race-help').textContent = soon
+      ? 'More races will be announced here. Check back for entry dates and race details.'
+      : instructions;
+  }
+  picker.addEventListener('change',switchRace);
+  $('show-current').addEventListener('click',()=>{
+    picker.value='bloemfontein';
+    switchRace();
+    picker.focus();
+    picker.scrollIntoView({block:'center'});
+  });
+  window.addEventListener('pageshow',switchRace);
+  switchRace();
 }
