@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kloppers Club//Marathon//EN
+BEGIN:VEVENT
+UID:20270206-21.1@kloppersclub.co.za
+DTSTAMP:20261215T100000Z
+DTSTART:20270206T034000Z
+SUMMARY:Kloppers Marathon - 21.1 km start
+LOCATION:Sentraal High School\, Bloemfontein
+DESCRIPTION:Online entries close 3 February 2027 at 18:00 SAST.
+URL:https://kloppersclub.co.za/marathon/calendar.html
+END:VEVENT
+END:VCALENDAR
