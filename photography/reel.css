@@ -1,0 +1,10 @@
+#city-reel{position:fixed;z-index:80;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:clamp(144px,min(14vw,31vh),236px);border-radius:16px;overflow:hidden;background:#0d1d31;box-shadow:0 6px 30px #06182e44,0 0 0 2px white}
+#city-reel[hidden],body:has(dialog[open]) #city-reel{display:none}
+#city-reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+.reel-controls{display:flex;justify-content:space-evenly;background:#0d1d31;border-top:3px solid #fd740d}
+#city-reel button{display:grid;place-items:center;flex:1;height:42px;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:white!important}
+#city-reel button:is(:hover,:focus-visible){background:#183b78!important;color:#ff9e51!important}
+#city-reel button:focus-visible{outline:2px solid white!important;outline-offset:-3px}
+#city-reel svg{width:20px;height:20px;fill:currentColor}
+#city-reel .silent{color:#ff9e51!important}
+@media(max-width:760px),(max-height:560px){#city-reel{width:126px;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));border-radius:12px}#city-reel video{max-height:52vh}}
