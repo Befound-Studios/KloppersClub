@@ -26,7 +26,7 @@ if($('days')){
    $('days').append(el);
   }
   const [title,time,text]=dates[chosen];
-  $('agenda').innerHTML=month===1?'<p class="tag">'+chosen+' February 2027 · SAST</p><h2>'+title+'</h2><b>'+time+'</b><p>'+text+'</p><a class="more" href="'+(chosen===6?'#schedule':chosen===3&&!closed?'https://enter.chiptimer.co.za/?event=kloppers-marathon-2027-2027':'#collection')+'">'+(chosen===6?'View start times':chosen===3&&!closed?'Enter on ChipTimer':'Collection details')+' →</a>':'<p class="tag">'+label+'</p><h2>No events listed</h2><p>Choose “Back to race day” for the February 2027 schedule.</p>';
+  $('agenda').innerHTML=month===1?'<p class="tag">'+chosen+' February 2027 · SAST</p><h2>'+title+'</h2><b>'+time+'</b><p>'+text+'</p><a class="more" href="'+(chosen===6?'#schedule':chosen===3&&!closed?'https://enter.chiptimer.co.za/?event=kloppers-marathon-2027-2027':'#collection')+'">'+(chosen===6?'View start times':chosen===3&&!closed?'Enter on ChipTimer':'Collection details')+'</a>':'<p class="tag">'+label+'</p><h2>No events listed</h2><p>Choose “Back to race day” for the February 2027 schedule.</p>';
  };
  $('prev').onclick=()=>{month--;render()};$('next').onclick=()=>{month++;render()};$('reset').onclick=()=>{month=1;chosen=6;render()};render();
  const distance=new URLSearchParams(location.search).get('distance');
@@ -44,4 +44,77 @@ if($('items')){
  const modal=document.querySelector('dialog');
  document.querySelectorAll('.art').forEach(a=>a.onclick=e=>{if(!modal.showModal)return;e.preventDefault();const img=modal.querySelector('img');img.src=a.href;img.alt=a.querySelector('img').alt;modal.showModal()});
  modal.querySelector('button').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};
+}
+
+// Reveal a section once, only when it enters the viewport.
+const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+if ('IntersectionObserver' in window && motionOK.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      reveal.unobserve(el);
+      if (!motionOK.matches || el.contains(document.activeElement)) continue;
+      el.classList.add('arrive');
+      el.addEventListener('animationend', e => {
+        if (e.target === el) el.classList.remove('arrive');
+      });
+    }
+  }, {threshold:0});
+  document.querySelectorAll('main > section,main > .strip,footer .footer-inner').forEach(el=>reveal.observe(el));
+}
+
+// A short, direction-aware trail. Only redraw while the mouse is moving.
+const fineMouse = matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)');
+if (fineMouse.matches && motionOK.matches) {
+  const trail = document.createElement('canvas');
+  trail.id='pace-lines';
+  trail.setAttribute('aria-hidden','true');
+  const ctx=trail.getContext('2d');
+  document.body.append(trail);
+  let last, frame, strokes=[];
+  function clearTrail(){
+    cancelAnimationFrame(frame); frame=0; last=null; strokes=[];
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+  }
+  function resizeTrail(){
+    const scale=Math.min(devicePixelRatio||1,2);
+    trail.width=innerWidth*scale; trail.height=innerHeight*scale;
+    ctx.setTransform(scale,0,0,scale,0,0);
+    clearTrail();
+  }
+  function draw(t){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    strokes=strokes.filter(s=>t-s.t<145);
+    ctx.lineCap='round';
+    strokes.forEach(({x,y,a,len,t:born})=>{
+      const f=Math.min(1,1-(t-born)/145);
+      ctx.save(); ctx.translate(x,y); ctx.rotate(a);
+      for(let i=-1;i<=1;i++){
+        const start=10+Math.abs(i)*9+i*4, end=start+len*(i===0?1:.62)*f;
+        const ink=ctx.createLinearGradient(-start,0,-end,0);
+        ink.addColorStop(0,i===1?'#183b78':'#ff7017');
+        ink.addColorStop(1,i===1?'#183b7800':'#ff701700');
+        ctx.globalAlpha=.82*f;ctx.strokeStyle=ink;ctx.lineWidth=i===0?2.8:1.6;
+        ctx.beginPath();ctx.moveTo(-start,i*5);ctx.lineTo(-end,i*5);ctx.stroke();
+      }
+      ctx.restore();
+    });
+    frame=strokes.length?requestAnimationFrame(draw):0;
+  }
+  resizeTrail();
+  addEventListener('resize',resizeTrail);
+  addEventListener('blur',clearTrail);
+  document.documentElement.addEventListener('pointerleave',clearTrail);
+  motionOK.addEventListener('change',clearTrail);
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||!motionOK.matches||!fineMouse.matches)return;
+    const x=e.clientX,y=e.clientY,t=performance.now(),prev=last;
+    last={x,y,t};
+    if(!prev||t-prev.t>100)return;
+    const dx=x-prev.x,dy=y-prev.y,speed=Math.hypot(dx,dy)/Math.max(5,t-prev.t);
+    if(speed<.09 || (strokes.length && t-strokes[strokes.length-1].t<14))return;
+    strokes.push({x,y,t,a:Math.atan2(dy,dx),len:Math.min(100,20+speed*32)});
+    if(!frame)frame=requestAnimationFrame(draw);
+  },{passive:true});
 }
