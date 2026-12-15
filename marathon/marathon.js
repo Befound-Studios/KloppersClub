@@ -67,6 +67,7 @@ if ('IntersectionObserver' in window && motionOK.matches) {
 // A short, direction-aware trail. Only redraw while the mouse is moving.
 const fineMouse = matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)');
 if (fineMouse.matches && motionOK.matches) {
+  const orange = getComputedStyle(document.documentElement).getPropertyValue('--orange').trim();
   const trail = document.createElement('canvas');
   trail.id='pace-lines';
   trail.setAttribute('aria-hidden','true');
@@ -93,8 +94,8 @@ if (fineMouse.matches && motionOK.matches) {
       for(let i=-1;i<=1;i++){
         const start=10+Math.abs(i)*9+i*4, end=start+len*(i===0?1:.62)*f;
         const ink=ctx.createLinearGradient(-start,0,-end,0);
-        ink.addColorStop(0,i===1?'#183b78':'#ff7017');
-        ink.addColorStop(1,i===1?'#183b7800':'#ff701700');
+        ink.addColorStop(0,i===1?'#183b78':orange);
+        ink.addColorStop(1,i===1?'#183b7800':orange+'00');
         ctx.globalAlpha=.82*f;ctx.strokeStyle=ink;ctx.lineWidth=i===0?2.8:1.6;
         ctx.beginPath();ctx.moveTo(-start,i*5);ctx.lineTo(-end,i*5);ctx.stroke();
       }
