@@ -8,3 +8,11 @@
 #city-reel svg{width:20px;height:20px;fill:currentColor}
 #city-reel .silent{color:#ff9e51!important}
 @media(max-width:760px),(max-height:560px){#city-reel{width:126px;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));border-radius:12px}#city-reel video{max-height:52vh}}
+
+#city-reel{min-width:168px}
+#city-reel .reel-entry{display:flex;align-items:center;justify-content:center;background:#fd740d;color:#0d1d31;font:800 15px/1.2 Arial,sans-serif;min-height:44px;text-align:center;text-decoration:none}
+#city-reel .reel-entry:hover{background:#ff913c}
+#city-reel .reel-entry:focus-visible{outline:3px solid #0d1d31;outline-offset:-4px}
+#city-reel.expanded{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(94vw,calc(56.25vh - 64px),560px);width:min(94vw,calc(56.25dvh - 64px),560px);z-index:1200;box-shadow:0 0 0 2px white,0 0 0 150vmax #06182ed9}
+#city-reel.expanded video{max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px)}
+@media(max-width:760px),(max-height:560px){#city-reel:not(.expanded){min-width:144px}#city-reel:not(.expanded) .reel-entry{font-size:14px}#city-reel:not(.expanded) video{max-height:min(42vh,calc(100vh - 170px))}}

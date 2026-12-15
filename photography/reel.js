@@ -1,7 +1,10 @@
 (() => {
   const panel = document.querySelector('#city-reel');
   const video = panel.querySelector('video');
-  const [play, sound, close] = panel.querySelectorAll('button');
+  const buttons = panel.querySelectorAll('button');
+  const [play, sound] = buttons;
+  const close = buttons[buttons.length - 1];
+  const size = buttons.length === 4 ? buttons[2] : document.createElement('button');
   const key = 'kc-bloem-reel-closed';
   try { if (sessionStorage.getItem(key)) return; } catch {}
   const label = (button, text) => {
@@ -19,6 +22,7 @@
   let closed = false;
   function dismiss() {
     closed = true;
+    panel.classList.remove('expanded');
     video.pause();
     video.removeAttribute('src');
     video.load();
@@ -26,7 +30,32 @@
     try { sessionStorage.setItem(key,'1'); } catch {}
   }
   close.onclick = dismiss;
-  panel.onkeydown = e => { if(e.key === 'Escape') dismiss(); };
+  function expand(on) {
+    panel.classList.toggle('expanded',on);
+    size.setAttribute('aria-expanded',String(on));
+    label(size,on ? 'Reduce reel' : 'Enlarge reel');
+    size.querySelector('path').setAttribute('d',on ?
+      'M9 3V9H3M21 9H15V3M15 21V15H21M3 15H9V21' :
+      'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15');
+  }
+  size.onclick = () => expand(!panel.classList.contains('expanded'));
+  if (size.isConnected) video.ondblclick = size.onclick;
+  document.addEventListener('keydown',e => {
+    if (closed) return;
+    if (panel.classList.contains('expanded')) {
+      if (e.key === 'Escape') { expand(false); size.focus(); }
+      if (e.key === 'Tab') {
+        const first = panel.querySelector('a');
+        if (e.shiftKey && document.activeElement === first) {e.preventDefault();close.focus();}
+        else if (!e.shiftKey && document.activeElement === close) {e.preventDefault();first.focus();}
+      }
+    } else if (e.key === 'Escape' && panel.contains(e.target)) dismiss();
+  });
+  document.addEventListener('click',e => {
+    if (panel.classList.contains('expanded') && !panel.contains(e.target)) {
+      e.preventDefault(); e.stopPropagation(); expand(false); size.focus();
+    }
+  },true);
   play.onclick = () => video.paused ? video.play().catch(sync) : video.pause();
   sound.onclick = () => {
     video.muted = !video.muted;
