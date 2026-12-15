@@ -36,3 +36,16 @@
 .rounds .round-photo { border-radius: 12px; }
 .rounds .round-copy { padding: clamp(12px, 1.5vw, 22px) 8px 12px; }
 .rounds .card.active .eyebrow { color: #183b78; }
+
+.wrap.student-kit{display:grid;grid-template-columns:1fr 1.08fr;align-items:stretch;background:#f0f3f8;border-radius:16px;overflow:hidden;margin-block:12px 48px;color:#0d1d31}
+.student-kit img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;min-height:0}
+.student-copy{align-self:center;padding:clamp(24px,3.3vw,52px);min-width:0}
+.student-copy p{font-size:17px;line-height:1.55;margin:0}
+.student-copy .student-label{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.13em;color:#183b78}
+.student-label:before{content:"";width:32px;height:4px;background:#fd740d}
+.student-copy h2#student-title{margin:12px 0 16px;font-size:clamp(30px,3.2vw,48px);line-height:1.06;letter-spacing:-.035em;color:#183b78;text-align:left;text-wrap:balance}
+.student-copy address{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;border-top:1px solid #c3ccdc;padding-top:18px;font-style:normal;font-size:16px;line-height:1.5}
+.student-copy strong{flex-basis:100%}
+.student-copy address a{color:#183b78;font-weight:700;text-decoration:underline;text-decoration-color:#fd740d;text-underline-offset:4px;overflow-wrap:anywhere}
+.student-copy address a:hover{text-decoration-color:currentColor}
+@media(max-width:850px){.wrap.student-kit{grid-template-columns:100%}.student-kit img{height:auto}.student-copy p{font-size:16px}}
