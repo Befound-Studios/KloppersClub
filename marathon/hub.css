@@ -3,11 +3,11 @@ main ol[aria-label="Kloppers clubs"]{grid-template-columns:repeat(3,minmax(0,1fr
 ol .feature.active{grid-column:1/-1;width:100%;min-height:clamp(336px,36vw,516px);background:#10254a}
 ol .feature.active .copy{max-width:40%}
 ol .feature.active .copy p{max-width:34ch}
-ol .km-club img{left:33%;width:139%;height:100%;object-fit:cover;object-position:left 6%;right:auto}
+ol .km-club img{left:33%;width:67%;height:100%;object-fit:cover;object-position:center 1%;right:auto}
 ol .future{grid-column:span 1}
 @media(max-width:900px){
  ol .feature.active{min-height:0}
  ol .feature.active .copy{max-width:none}
- ol .km-club img{left:0;width:208%;max-width:none;height:57vw;object-position:left 5%}
+ ol .km-club img{left:0;width:100%;max-width:none;height:57vw;object-position:center 1%}
 }
 @media(max-width:760px){ol .future{grid-column:1/-1}}
