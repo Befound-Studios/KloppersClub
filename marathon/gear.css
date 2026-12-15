@@ -1,0 +1,9 @@
+#running-gear{padding-bottom:0}
+.gear-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.gear-grid a{display:flex;flex-direction:column;flex:0 0 calc((100% - 64px)/5);min-width:0;text-decoration:none;box-shadow:0 3px 15px #0b1c3a1a;background:white}
+.gear-grid img{width:100%;height:auto;display:block}
+.gear-grid .more{flex:1;padding:12px 8px;text-align:center}
+.gear-grid a:is(:hover,:focus-visible) .more{background:#183b78;transform:none}
+@media(max-width:1090px){.gear-grid a{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:680px){.gear-grid{gap:12px}.gear-grid a{flex-basis:calc(50% - 6px)}.gear-grid .more{min-height:60px;font-size:14px;gap:4px}}
+@media(prefers-reduced-motion:no-preference){.gear-grid a{transition:transform .25s ease}.gear-grid a:is(:hover,:focus-visible){transform:translateY(-5px)}}
