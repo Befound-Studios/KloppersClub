@@ -12,7 +12,7 @@
 .kit-lines{align-self:center;position:relative}
 #student-kit .kit-lines p{margin:0;width:66%;color:white;font:800 clamp(40px,4.45vw,72px)/1.04 Montserrat,Arial,sans-serif;letter-spacing:-.048em;text-wrap:balance;text-shadow:0 2px 20px #10254a66}
 .kit-lines em{color:var(--accent);font-style:normal}
-.kit-lines p:first-child em{display:block}
+.kit-lines p em{display:block}
 .kit-progress{display:flex;gap:7px;width:min(34%,230px)}
 .kit-progress i{background:#ffffff52;flex:1;height:4px}
 .kit-progress .done{background:var(--accent)}
