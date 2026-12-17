@@ -28,9 +28,9 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
 <link rel="stylesheet" href="club-hub.css?v=20261214">
 <link rel="stylesheet" href="stores.css">
-<link rel="stylesheet" href="club-motion.css">
+<link rel="stylesheet" href="club-motion.css?v=1712a">
 <script defer src="stores.js"></script>
-<script defer src="club-motion.js"></script>
+<script defer src="club-motion.js?v=1712a"></script>
 
 <title>Kloppers Club | Official Clubs, Competitions &amp; Events</title>
 <link rel="canonical" href="https://kloppersclub.co.za/">
@@ -56,12 +56,17 @@
 <div class="brand" aria-label="Kloppers Club"><span><img src="assets/kloppers-logo.webp" alt="Kloppers"></span>Club</div>
 <a href="#stores">Find a store</a>
 </header>
+<nav class="hub-nav" aria-label="Page sections">
+<a href="#clubs" aria-current="location">View Clubs</a>
+<a href="#shop">Shop Online</a>
+<a href="#stores">Find a Store</a>
+</nav>
 <main>
 <section class="intro">
 <h1>Kloppers Club<span>.</span></h1>
 <p>Welcome to the official Kloppers website for clubs, competitions and events in South Africa. Find your club and meet people who share your interests.</p>
 </section>
-<ol aria-label="Kloppers clubs">
+<ol id="clubs" aria-label="Kloppers clubs">
 <li class="feature active">
 <a href="photography/home">
 <img src="assets/club-outing.avif" alt="Photographers posing with cameras during an outdoor meetup" fetchpriority="high">
@@ -84,7 +89,7 @@
 <li class="future">Coming soon</li>
 <li class="future">Coming soon</li>
 </ol>
-<section class="shopping" aria-labelledby="shop-title">
+<section id="shop" class="shopping" aria-labelledby="shop-title">
 <h2 id="shop-title">Shop online<span>.</span></h2>
 <div class="pair">
 <article>
