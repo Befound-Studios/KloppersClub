@@ -8,7 +8,7 @@
   const replay = kit.querySelector('.kit-replay');
   const title = kit.querySelector('h2');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const durations = [2350, 2850, 3050];
+  const durations = [1450, 1800, 1950];
   const details = kit.querySelectorAll('.student-copy,.kit-ribbon');
   let timer, started = false, transition;
   function reveal(instant = false) {
@@ -27,7 +27,7 @@
       {clipPath:'inset(0 0 0 0)',opacity:1},
       {clipPath:'inset(48% 0 48% 0)',opacity:.92,offset:.8},
       {clipPath:'inset(50% 0 50% 0)',opacity:0}
-    ],{duration:540,easing:'cubic-bezier(.7,0,.2,1)'});
+    ],{duration:300,easing:'cubic-bezier(.7,0,.2,1)'});
     transition.onfinish = finish;
   }
   function frame(n) {
