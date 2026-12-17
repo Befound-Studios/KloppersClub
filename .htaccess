@@ -1,4 +1,7 @@
 RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.kloppersclub\.co\.za(:[0-9]+)?$ [NC]
+RewriteRule ^ https://kloppersclub.co.za%{REQUEST_URI} [R=301,L]
 RewriteRule ^(?:(?:before-club-tag|prior-photos|previous-menu|club-tag)/(?:photography/)?(?:competitions\.html|photo-nav\.css)|club-tag\.zip)$ - [G,L,NC]
 RewriteRule ^home(?:\.html)?$ /photography/home [R=301,L]
 RewriteRule ^(about|competitions|contact|copyright|delivery|enter|galleries|privacy|terms|voting|winners)\.html$ /photography/$1.html [R=301,L]
