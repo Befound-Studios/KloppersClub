@@ -1,41 +1,215 @@
+// Shared head script. This is the only Google tag loader on club pages.
 (() => {
-  // Both containers share the consent defaults and gtag initialisation in the page head.
-  const containerUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-PQ86K4PC';
-  if (!Array.from(document.scripts).some(script => script.src === containerUrl)) {
-    const container = document.createElement('script');
-    container.async = true;
-    container.src = containerUrl;
-    document.head.appendChild(container);
+  'use strict';
+  if (window.KloppersConsent) return;
+  const key = 'kc-consent-v2', legacy = 'kc-analytics-v1', target = 'G-FMYQDVP2NJ';
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+  window.gtag = tag;
+  const signals = (analytics, ads) => {
+    const ad = ads ? 'granted' : 'denied';
+    return {analytics_storage: analytics ? 'granted' : 'denied', ad_storage:ad, ad_user_data:ad, ad_personalization:ad};
+  };
+  tag('consent','default',signals(false,false));
+  tag('set','ads_data_redaction',true);
+  const blocked = () => document.documentElement.dataset.under18 === 'true';
+  const empty = () => ({analytics:false,ads:false,minor:false});
+  function read() {
+    try {
+      const item = JSON.parse(localStorage.getItem(key));
+      if (item && ['analytics','ads','minor'].every(k => typeof item[k] === 'boolean'))
+        return {analytics:item.analytics,ads:item.ads && !item.minor,minor:item.minor};
+    } catch {}
+    return null;
   }
+  function forgetCookies(analytics, ads) {
+    try {
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.trim().split('=')[0];
+        if (!((!analytics && /^_(ga($|_)|gid$|gat)/.test(name)) ||
+              (!ads && /^(_gcl_|_gac_|_gads$|_gpi$|__gads$|__gpi$|FPAU$|FPGCL)/.test(name)))) continue;
+        for (const domain of ['', '; Domain=kloppersclub.co.za']) {
+          document.cookie = name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain;
+        }
+      }
+    } catch {}
+  }
+  let saved = read(), current = empty(), loaded = false;
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  const url = canonical && new URL(canonical);
+  // Public static pages only. Never copy arbitrary input, query strings or fragments into GA.
+  const validPage = url && url.origin === location.origin &&
+    /^\/(?:[a-z][a-z0-9-]*\/)*(?:[a-z][a-z0-9-]*(?:\.html)?)?$/.test(url.pathname) &&
+    !/\d{7}/.test(url.pathname) && !url.search && !url.hash &&
+    [url.pathname,url.pathname+'index.html',url.pathname+'.html'].includes(location.pathname);
+  const sensitive = () => {
+    for (const [k,v] of new URLSearchParams(location.search)) {
+      if (['year','competition','category','location'].includes(k) &&
+          [...(document.getElementById('gallery-'+k)?.options || [])].some(option=>option.value===v)) continue;
+      if (k==='distance' && ['5','10','21.1','42.2'].includes(v)) continue;
+      if (/^(gclid|wbraid|gbraid|gad_source|gad_campaignid|fbclid|msclkid)$/.test(k) && /^[A-Za-z0-9_.-]{1,250}$/.test(v) && !/^\d{7,}$/.test(v)) continue;
+      if (/^utm_(source|medium|campaign|content|term|id)$/.test(k) && /^[\w .-]{1,90}$/.test(v) && !/\d{7}/.test(v)) continue;
+      return true;
+    }
+    return location.hash && !/^#[a-z][a-z0-9_-]{0,60}$/i.test(location.hash);
+  };
+  function send(name) {
+    if (loaded && current.analytics && !sensitive()) tag('event',name,{send_to:target});
+  }
+  function apply(choice) {
+    const minor = choice.minor || blocked();
+    const analytics = choice.analytics, ads = choice.ads && !minor;
+    current = {analytics,ads,minor};
+    window['ga-disable-'+target] = !analytics;
+    tag('set',{allow_google_signals:ads,allow_ad_personalization_signals:ads});
+    tag('consent','update',signals(analytics,ads));
+    forgetCookies(analytics,ads);
+    if (loaded || !analytics || !validPage || sensitive()) return;
+    loaded = true;
+    tag('set',{page_location:url.href,page_referrer:'',page_title:document.title,ignore_referrer:true});
+    tag('js',new Date());
+    if (!document.querySelector('script[src*="id=GTM-MJVPKJN2"]')) {
+      layer.push({'gtm.start':Date.now(),event:'gtm.js'});
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MJVPKJN2';
+      document.head.append(script);
+    }
+    if (url.pathname === '/photography/home') send('photography_club_view');
+    if (url.pathname === '/photography/competitions.html') send('competition_view');
+  }
+  // Keep contact URLs and shop links away from GA enhanced outbound measurement.
+  // Native anchor navigation still runs. Custom events carry no URL or link text.
+  function click(e) {
+    const a = e.target.closest?.('a[href]');
+    if (!a || !loaded) return;
+    let dest;
+    try { dest = new URL(a.href,location.href); } catch { return; }
+    if (dest.origin === location.origin) return;
+    e.stopImmediatePropagation();
+    if (!e.isTrusted || e.defaultPrevented || (e.type==='auxclick' && e.button!==1)) return;
+    if (dest.protocol!=='https:') return;
+    const host = dest.hostname.replace(/^www\./,'');
+    if (host==='kloppers.co.za') send('outbound_kloppers_click');
+    if (host==='klopperssport.co.za') send('outbound_kloppers_sport_click');
+  }
+  for (const type of ['click','auxclick']) window.addEventListener(type,click,true);
+  const completed = new Set();
+  // Future integrations call only from a verified server success handler.
+  window.KloppersConsent = Object.freeze({
+    confirmed(name,receipt) {
+      if (!['login','sign_up','competition_entry','club_registration'].includes(name) ||
+          !loaded || !current.analytics || typeof receipt!=='string' || !/^[a-f0-9-]{32,36}$/i.test(receipt)) return;
+      const id = 'kc-done-'+name+'-'+receipt;
+      if (completed.has(id)) return;
+      try { if (sessionStorage.getItem(id)) return; sessionStorage.setItem(id,'1'); } catch {}
+      completed.add(id);
+      send(name);
+    },
+    markUnder18() {
+      document.documentElement.dataset.under18='true';
+      save(current.analytics,false,true);
+    }
+  });
   const panel = document.createElement('section');
   panel.id = 'kc-consent';
-  panel.setAttribute('aria-label', 'Analytics cookies');
-  panel.innerHTML = '<p>May we use Google Analytics cookies to see how visitors use Kloppers Club? <a href="/photography/privacy.html">Privacy notice</a></p><div><button type="button" value="denied">Decline</button><button type="button" value="granted">Allow analytics</button></div>';
-  panel.hidden = true;
-  document.body.append(panel);
+  panel.setAttribute('aria-labelledby','kc-title');
+  panel.innerHTML = `
+    <strong id="kc-title">Your cookie choices</strong>
+    <p>Necessary cookies keep the site working. With your permission, Google Analytics measures visits and Google Ads helps Kloppers and Kloppers Sport show personalised ads based on your visits. <a href="/photography/privacy.html#cookies">Privacy notice</a></p>
+    <label class="kc-age"><input type="checkbox" id="kc-minor"> I’m under 18. Keep advertising off.</label>
+    <p id="kc-age-info">Allowing advertising, including through Accept All, confirms you’re 18 or older.</p>
+    <div id="kc-options" hidden>
+      <label><input type="checkbox" checked disabled><span><b>Necessary cookies</b>Always on for essential functions and saving your choices.</span></label>
+      <label><input type="checkbox" id="kc-analytics"><span><b>Analytics cookies</b>Measure visits, competition views and shop clicks.</span></label>
+      <label><input type="checkbox" id="kc-ads"><span><b>Advertising and remarketing cookies</b>Allow Google to use data for ads, personalisation and remarketing. GA4 audiences also require analytics.</span></label>
+    </div>
+    <div class="kc-actions">
+      <button type="button" value="all">Accept All</button>
+      <button type="button" value="none">Reject Optional</button>
+      <button type="button" value="edit" aria-controls="kc-options" aria-expanded="false">Customise</button>
+    </div>
+    <button type="button" value="cancel" hidden>Cancel</button>`;
+  const find = s => panel.querySelector(s);
+  const options=find('#kc-options'), ana=find('#kc-analytics'), ads=find('#kc-ads'), minor=find('#kc-minor');
+  const edit=find('[value=edit]'), cancel=find('[value=cancel]');
   const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.id = 'kc-settings';
-  settings.textContent = 'Cookie settings';
+  settings.type='button'; settings.id='kc-settings'; settings.textContent='Cookie settings';
   settings.setAttribute('aria-controls',panel.id);
-  const footer = document.querySelector('footer nav, footer:not(.site-footer)') || document.querySelector('footer') || document.body;
-  footer.append(settings);
-  settings.onclick = () => {
-    panel.hidden = false;
-    panel.querySelector('button').focus();
+  document.body.append(panel);
+  (document.querySelector('footer nav, footer:not(.site-footer)') || document.querySelector('footer') || document.body).append(settings);
+  function age() {
+    minor.disabled=blocked();
+    if (blocked()) minor.checked=true;
+    ads.disabled=minor.checked;
+    if (ads.disabled) ads.checked=false;
+    find('#kc-age-info').textContent=minor.checked ? 'Accept All will allow analytics only.' : 'Allowing advertising, including through Accept All, confirms you’re 18 or older.';
+  }
+  function show(custom) {
+    panel.hidden=false;
+    settings.setAttribute('aria-expanded','true');
+    options.hidden=!custom;
+    edit.textContent=custom?'Save choices':'Customise';
+    edit.setAttribute('aria-expanded',String(custom));
+    cancel.hidden=!saved && !custom;
+    ana.checked=current.analytics; ads.checked=current.ads; minor.checked=current.minor;
+    age();
+  }
+  function close() {
+    panel.hidden=true;
+    settings.setAttribute('aria-expanded','false');
+    if (reopened) settings.focus({preventScroll:true});
+    reopened=false;
+  }
+  function save(analytics,advertising,under18) {
+    saved={analytics,ads:advertising && !under18 && !blocked(),minor:under18 || blocked()};
+    try { localStorage.removeItem(legacy); localStorage.setItem(key,JSON.stringify(saved)); } catch {
+      try { localStorage.removeItem(key); } catch {}
+    }
+    apply(saved); close();
+  }
+  let reopened=false;
+  settings.onclick=()=>{reopened=true;show(true);ana.focus({preventScroll:true});};
+  minor.onchange=()=>{
+    age();
+    if (minor.checked && !current.minor) {
+      const analyticsDraft=ana.checked;
+      const wasCustom=!options.hidden;
+      const restore=reopened;
+      save(current.analytics,false,true);
+      reopened=restore;
+      show(wasCustom);
+      ana.checked=analyticsDraft;
+      minor.focus({preventScroll:true});
+    }
   };
-  let choice;
-  try { choice = localStorage.getItem('kc-analytics-v1'); } catch {}
-  if (!['granted','denied'].includes(choice)) panel.hidden = false;
-  panel.querySelectorAll('button').forEach(button => {
-    button.onclick = () => {
-      try { localStorage.setItem('kc-analytics-v1', button.value); } catch {}
-      gtag('consent','update',{analytics_storage:button.value});
-      panel.hidden = true;
-      if (choice) settings.focus({preventScroll:true});
-      choice = button.value;
-    };
-  });
+  function cancelChanges(){if(saved)close();else show(false);}
+  panel.onkeydown=e=>{if(e.key==='Escape')cancelChanges();};
+  panel.onclick=e=>{
+    const action=e.target.value;
+    if(action==='edit' && options.hidden) {
+      const m=minor.checked; show(true); minor.checked=m; age(); ana.focus(); return;
+    }
+    if(action==='cancel')return cancelChanges();
+    if(action==='all')save(true,true,minor.checked);
+    if(action==='none')save(false,false,minor.checked);
+    if(action==='edit')save(ana.checked,ads.checked,minor.checked);
+  };
+  function sync(){
+    saved=read();
+    if (blocked() && saved && !saved.minor) return save(saved.analytics,false,true);
+    if(saved) { apply(saved); close(); }
+    else { apply(empty()); show(false); }
+  }
+  window.addEventListener('storage',e=>{if(e.key===key || e.key===null)sync();});
+  window.addEventListener('pageshow',e=>{if(e.persisted)sync();});
+  if (saved) sync();
+  else {
+    forgetCookies(false,false);
+    show(false);
+    // v1 was analytics-only. Request fresh explicit choices and never infer ad permission.
+    try { localStorage.removeItem(legacy); } catch {}
+  }
 })();
 
 /* Kloppers Club click rays */
