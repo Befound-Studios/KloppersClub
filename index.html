@@ -37,10 +37,20 @@
 <meta property="og:image" content="https://kloppersclub.co.za/assets/club-outing.avif">
 <meta property="og:image:alt" content="A group of photographers meeting outdoors">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kloppers.co.za/#organization","name":"Kloppers","url":"https://kloppers.co.za/"},{"@type":"WebSite","@id":"https://kloppersclub.co.za/#website","name":"Kloppers Club","url":"https://kloppersclub.co.za/","publisher":{"@id":"https://kloppers.co.za/#organization"},"inLanguage":"en-ZA","description":"Kloppers Club is the official Kloppers website for clubs, competitions and events in South Africa. Explore photography challenges, Kloppers Marathon races, galleries and local stores."},{"@type":"CollectionPage","@id":"https://kloppersclub.co.za/#webpage","name":"Kloppers Club | Official Clubs, Competitions & Events","url":"https://kloppersclub.co.za/","description":"Kloppers Club is the official Kloppers website for clubs, competitions and events in South Africa. Explore photography challenges, Kloppers Marathon races, galleries and local stores.","inLanguage":"en-ZA","isPartOf":{"@id":"https://kloppersclub.co.za/#website"}}]}</script>
-<link rel="stylesheet" href="/marathon/hub.css?v=6"></head>
+<link rel="stylesheet" href="/marathon/hub.css?v=6"><link rel="stylesheet" href="/km-watch.css"><script defer src="/km-watch.js"></script></head>
 <body>
 <header>
 <div class="brand" aria-label="Kloppers Club"><span><img src="assets/kloppers-logo.webp" alt="Kloppers"></span><div>Club<svg aria-hidden="true" width=".2em" height=".2em" viewBox="0 0 20 20"><rect x="4" y="4" width="16" height="16" fill="#ff7714"/></svg></div></div>
+<details id="km-watches">
+<summary>Watch faces <span aria-hidden="true">⌄</span></summary>
+<div class="kw-menu">
+<small>KLOPPERS MARATHON</small>
+<button data-look="race">Race Day</button>
+<button data-look="pace">Pace Lines</button>
+<button data-look="performance">Performance</button>
+<button data-look="midnight">Midnight</button>
+</div>
+</details>
 <a href="#stores">Find a store</a>
 </header>
 <nav class="hub-nav" aria-label="Page sections">
@@ -133,5 +143,49 @@
 </section>
 </main>
 <footer><span>© Kloppers Club</span><a href="photography/privacy.html">Privacy</a><a href="photography/terms.html">Website terms</a></footer>
+<dialog id="kw-panel" aria-labelledby="kw-name">
+<button class="kw-close" aria-label="Close preview" autofocus>×</button>
+<div class="kw-visual">
+<img id="kw-pair" alt="">
+<div id="kw-dial" hidden><img alt="Galaxy Watch face preview"></div>
+<span id="kw-caption"></span>
+</div>
+<div class="kw-body">
+<small>KLOPPERS MARATHON &nbsp; / &nbsp; WATCH LAB</small>
+<h2 id="kw-name"></h2>
+<div id="kw-picks" aria-label="Choose a design" role="group"></div>
+<p id="kw-info"></p>
+<button id="kw-mode"></button>
+<div class="kw-actions"><button data-setup="galaxy">Galaxy Watch · Download</button><button data-setup="apple">Apple Watch · Source only</button></div>
+<p class="kw-note">Galaxy setup requires a computer. These builds have not been verified on a physical watch.</p>
+</div>
+</dialog>
+<dialog id="kw-help" aria-labelledby="kw-title">
+<button class="kw-close" aria-label="Close instructions" autofocus>×</button>
+<small>KLOPPERS MARATHON</small><h2 id="kw-title"></h2>
+<div id="kw-galaxy">
+<p><strong>Galaxy Watch with Wear OS 4 or later.</strong> Manual installation requires a computer. This ZIP contains a signed watch face and a separate KM Run Test app.</p>
+<ol>
+<li>Extract the ZIP on your computer. Install <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform Tools</a>.</li>
+<li>On a trusted network, follow <a href="https://developer.android.com/training/wearables/get-started/debug-wifi" target="_blank" rel="noopener">Google’s wireless pairing steps</a>. Connect only your test watch.</li>
+<li>From the extracted folder, run <code>adb install -r wear.apk</code> then <code>adb install -r face.apk</code>. Disconnect and turn off debugging. See INSTALL.txt for details.</li>
+<li>Hold the current face, choose <b>Add watch face</b> and select <b id="kw-select"></b>. Tap <b>Open Run</b>, then <b>Start Run</b>. Allow heart rate and precise location. Wait outside for GPS.</li>
+<li>Tap the timer to end your run. Keep notifications on to return to the run app. Data stays in memory on your watch. No route or run history is saved.</li>
+</ol>
+<p>Experimental build. Distance is approximate. Use a trusted tracker for official results. Never bypass a security warning.</p>
+</div>
+<div id="kw-apple">
+<p><strong>Developer preview of all four themes.</strong> This is watchOS workout app source code. It cannot be installed directly from an iPhone or used as a system watch face.</p>
+<ol>
+<li>Extract the ZIP on a Mac with Xcode and XcodeGen.</li>
+<li>In the folder with project.yml, run <code>xcodegen generate</code>. Open the generated project and set your signing team and bundle ID.</li>
+<li>Check HealthKit and workout processing, then build to a paired Apple Watch running watchOS 10 or later.</li>
+<li>Choose a theme, start an outdoor run and grant Health permissions. Tap the timer to end and save to Apple Health.</li>
+</ol>
+<p>Source code only. This app has not been compiled. See README.txt in the ZIP.</p>
+</div>
+<a id="kw-download" download></a>
+</dialog>
+
 </body></html>
 
