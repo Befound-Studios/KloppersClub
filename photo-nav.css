@@ -164,13 +164,13 @@ body .gallery-reset{min-height:44px}
 /* Fade the whole Photography page, including its navigation, through Kloppers blue. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition { background: #183b78; }
-  ::view-transition-group(root) { animation-duration: 360ms; }
-  ::view-transition-old(root), ::view-transition-new(root) {
+  html:root::view-transition { background: #183b78; }
+  html:root::view-transition-group(root) { animation-duration: 360ms; }
+  html:root::view-transition-old(root), html:root::view-transition-new(root) {
     mix-blend-mode: normal;
     animation: photography-page-out 360ms ease-in-out both;
   }
-  ::view-transition-new(root) { animation-name: photography-page-in; }
+  html:root::view-transition-new(root) { animation-name: photography-page-in; }
 }
 @keyframes photography-page-out { 0% {opacity:1} 46%,100% {opacity:0} }
 @keyframes photography-page-in { 0%,54% {opacity:0} 100% {opacity:1} }
