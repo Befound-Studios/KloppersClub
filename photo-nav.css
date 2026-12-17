@@ -161,42 +161,19 @@ body .gallery-reset{min-height:44px}
   }
 }
 
-/* Keep the header in its own layer during same-origin page navigation. */
-@view-transition {
-  navigation: auto;
+/* Fade the whole Photography page, including its navigation, through Kloppers blue. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition { background: #183b78; }
+  ::view-transition-group(root) { animation-duration: 360ms; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: photography-page-out 360ms ease-in-out both;
+  }
+  ::view-transition-new(root) { animation-name: photography-page-in; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-header {
-    view-transition-name: photography-header;
-  }
-
-  ::view-transition-group(root),
-  ::view-transition-group(photography-header) {
-    animation-duration: 220ms;
-  }
-
-  ::view-transition-group(photography-header) {
-    z-index: 1;
-  }
-
-  ::view-transition-old(root) {
-    animation: photography-page-out 150ms ease-in both;
-  }
-
-  ::view-transition-new(root) {
-    animation: photography-page-in 220ms ease-out both;
-  }
-
-  @keyframes photography-page-out {
-    to { opacity: 0; }
-  }
-
-  @keyframes photography-page-in {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
+@keyframes photography-page-out { 0% {opacity:1} 46%,100% {opacity:0} }
+@keyframes photography-page-in { 0%,54% {opacity:0} 100% {opacity:1} }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
