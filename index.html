@@ -37,24 +37,21 @@
 <meta property="og:image" content="https://kloppersclub.co.za/assets/club-outing.avif">
 <meta property="og:image:alt" content="A group of photographers meeting outdoors">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kloppers.co.za/#organization","name":"Kloppers","url":"https://kloppers.co.za/"},{"@type":"WebSite","@id":"https://kloppersclub.co.za/#website","name":"Kloppers Club","url":"https://kloppersclub.co.za/","publisher":{"@id":"https://kloppers.co.za/#organization"},"inLanguage":"en-ZA","description":"Kloppers Club is the official Kloppers website for clubs, competitions and events in South Africa. Explore photography challenges, Kloppers Marathon races, galleries and local stores."},{"@type":"CollectionPage","@id":"https://kloppersclub.co.za/#webpage","name":"Kloppers Club | Official Clubs, Competitions & Events","url":"https://kloppersclub.co.za/","description":"Kloppers Club is the official Kloppers website for clubs, competitions and events in South Africa. Explore photography challenges, Kloppers Marathon races, galleries and local stores.","inLanguage":"en-ZA","isPartOf":{"@id":"https://kloppersclub.co.za/#website"}}]}</script>
-<link rel="stylesheet" href="/marathon/hub.css?v=6"><link rel="stylesheet" href="/km-watch.css"><script defer src="/km-watch.js"></script></head>
+<link rel="stylesheet" href="/marathon/hub.css?v=6"><link rel="stylesheet" href="/watch-faces/faces.css?v=1">
+<script defer src="/watch-faces/faces.js?v=1"></script></head>
 <body>
 <header>
 <div class="brand" aria-label="Kloppers Club"><span><img src="assets/kloppers-logo.webp" alt="Kloppers"></span><div>Club<svg aria-hidden="true" width=".2em" height=".2em" viewBox="0 0 20 20"><rect x="4" y="4" width="16" height="16" fill="#ff7714"/></svg></div></div>
-<details id="km-watches">
-<summary>Watch faces <span aria-hidden="true">⌄</span></summary>
-<div class="kw-menu">
-<small>KLOPPERS MARATHON</small>
-<button data-look="race">Race Day</button>
-<button data-look="pace">Pace Lines</button>
-<button data-look="performance">Performance</button>
-<button data-look="midnight">Midnight</button>
-</div>
-</details>
+<details id="km-watches"><summary>Watch faces <span aria-hidden="true">⌄</span></summary><div class="wf-menu"><a href="/watch-faces/">All watch faces</a>
+<a class="" data-design="race" href="/watch-faces/#race">Race Day</a>
+<a class="" data-design="pace" href="/watch-faces/#pace">Pace Lines</a>
+<a class="" data-design="performance" href="/watch-faces/#performance">Performance</a>
+<a class="" data-design="midnight" href="/watch-faces/#midnight">Midnight</a></div></details>
 <a href="#stores">Find a store</a>
 </header>
 <nav class="hub-nav" aria-label="Page sections">
 <a href="#clubs" aria-current="location">View Clubs</a>
+<a href="#watch-faces">Watch faces</a>
 <a href="#shop">Shop Online</a>
 <a href="#stores">Find a Store</a>
 </nav>
@@ -86,6 +83,16 @@
 <li class="future">Coming soon</li>
 <li class="future">Coming soon</li>
 </ol>
+<section id="watch-faces" class="wf-hub" aria-labelledby="wf-heading">
+<p class="wf-tag">Kloppers Marathon</p>
+<h2 id="wf-heading">Watch faces<span>.</span></h2>
+<p class="wf-lead">Choose a design to set it up on your Apple Watch or Samsung Galaxy Watch using your phone.</p>
+<div class="wf-grid"><a class="wf-card" data-design="race" href="/watch-faces/#race"><span class="wf-pair" aria-hidden="true"><span class="wf-rect"><img src="/watch-faces/km-race-apple.jpg" loading="lazy" alt="" width="1000" height="1200"><b>10:09</b></span><span class="wf-round"><img src="/watch-faces/km-race-galaxy.jpg" loading="lazy" alt="" width="1000" height="1000"><b>10:09</b></span></span><strong>Race Day<span aria-hidden="true">›</span></strong></a>
+<a class="wf-card" data-design="pace" href="/watch-faces/#pace"><span class="wf-pair" aria-hidden="true"><span class="wf-rect"><img src="/watch-faces/km-pace-apple.jpg" loading="lazy" alt="" width="1000" height="1200"><b>10:09</b></span><span class="wf-round"><img src="/watch-faces/km-pace-galaxy.jpg" loading="lazy" alt="" width="1000" height="1000"><b>10:09</b></span></span><strong>Pace Lines<span aria-hidden="true">›</span></strong></a>
+<a class="wf-card" data-design="performance" href="/watch-faces/#performance"><span class="wf-pair" aria-hidden="true"><span class="wf-rect"><img src="/watch-faces/km-performance-apple.jpg" loading="lazy" alt="" width="1000" height="1200"><b>10:09</b></span><span class="wf-round"><img src="/watch-faces/km-performance-galaxy.jpg" loading="lazy" alt="" width="1000" height="1000"><b>10:09</b></span></span><strong>Performance<span aria-hidden="true">›</span></strong></a>
+<a class="wf-card" data-design="midnight" href="/watch-faces/#midnight"><span class="wf-pair" aria-hidden="true"><span class="wf-rect"><img src="/watch-faces/km-midnight-apple.jpg" loading="lazy" alt="" width="1000" height="1200"><b>10:09</b></span><span class="wf-round"><img src="/watch-faces/km-midnight-galaxy.jpg" loading="lazy" alt="" width="1000" height="1000"><b>10:09</b></span></span><strong>Midnight<span aria-hidden="true">›</span></strong></a></div>
+<a class="wf-more" href="/watch-faces/">View all watch faces <span aria-hidden="true">»</span></a>
+</section>
 <section id="shop" class="shopping" aria-labelledby="shop-title">
 <h2 id="shop-title">Shop online<span>.</span></h2>
 <div class="pair">
@@ -143,49 +150,57 @@
 </section>
 </main>
 <footer><span>© Kloppers Club</span><a href="photography/privacy.html">Privacy</a><a href="photography/terms.html">Website terms</a></footer>
-<dialog id="kw-panel" aria-labelledby="kw-name">
-<button class="kw-close" aria-label="Close preview" autofocus>×</button>
-<div class="kw-visual">
-<img id="kw-pair" alt="">
-<div id="kw-dial" hidden><img alt="Galaxy Watch face preview"></div>
-<span id="kw-caption"></span>
+<dialog id="wf-modal" aria-labelledby="wf-name">
+<button type="button" id="wf-close" aria-label="Close watch setup" autofocus>×</button>
+<div class="wf-showcase">
+<div id="wf-art"></div>
+<div class="wf-qr"><img id="wf-code" alt="" width="112" height="112"><p>Scan with your phone<br>to open this design.</p></div>
 </div>
-<div class="kw-body">
-<small>KLOPPERS MARATHON &nbsp; / &nbsp; WATCH LAB</small>
-<h2 id="kw-name"></h2>
-<div id="kw-picks" aria-label="Choose a design" role="group"></div>
-<p id="kw-info"></p>
-<button id="kw-mode"></button>
-<div class="kw-actions"><button data-setup="galaxy">Galaxy Watch · Download</button><button data-setup="apple">Apple Watch · Source only</button></div>
-<p class="kw-note">Galaxy setup requires a computer. These builds have not been verified on a physical watch.</p>
+<div class="wf-content">
+<p class="wf-tag">Kloppers Marathon</p>
+<h2 id="wf-name"></h2>
+<div class="wf-devices" role="group" aria-label="Choose your watch">
+<button data-device="apple" aria-pressed="true">Apple Watch</button><button data-device="galaxy" aria-pressed="false">Galaxy Watch</button>
 </div>
-</dialog>
-<dialog id="kw-help" aria-labelledby="kw-title">
-<button class="kw-close" aria-label="Close instructions" autofocus>×</button>
-<small>KLOPPERS MARATHON</small><h2 id="kw-title"></h2>
-<div id="kw-galaxy">
-<p><strong>Galaxy Watch with Wear OS 4 or later.</strong> Manual installation requires a computer. This ZIP contains a signed watch face and a separate KM Run Test app.</p>
+<div id="wf-apple">
+<p>Open this page in <b>Safari on your paired iPhone</b>. If the Watch app offers to add the Photos face, confirm <b>Add</b>.</p>
+<a class="wf-primary" id="wf-file" type="application/vnd.apple.watchface">Try Apple Watch file</a>
+<p class="wf-note" id="wf-compat">This file hasn’t been tested on a watch. If it won’t open, use the photo below.</p>
+<a id="wf-iphone" class="wf-secondary" target="_blank" rel="noopener">Open photo for iPhone</a>
 <ol>
-<li>Extract the ZIP on your computer. Install <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform Tools</a>.</li>
-<li>On a trusted network, follow <a href="https://developer.android.com/training/wearables/get-started/debug-wifi" target="_blank" rel="noopener">Google’s wireless pairing steps</a>. Connect only your test watch.</li>
-<li>From the extracted folder, run <code>adb install -r wear.apk</code> then <code>adb install -r face.apk</code>. Disconnect and turn off debugging. See INSTALL.txt for details.</li>
-<li>Hold the current face, choose <b>Add watch face</b> and select <b id="kw-select"></b>. Tap <b>Open Run</b>, then <b>Start Run</b>. Allow heart rate and precise location. Wait outside for GPS.</li>
-<li>Tap the timer to end your run. Keep notifications on to return to the run app. Data stays in memory on your watch. No route or run history is saved.</li>
+<li>Touch and hold the photo and choose <b>Save to Photos</b>.</li>
+<li>In <b>Watch</b>, open <b>Face Gallery → Photos</b>. Select a style and choose the saved photo.</li>
+<li>Position the time below the logo if available. Tap <b>Add</b>.</li>
 </ol>
-<p>Experimental build. Distance is approximate. Use a trusted tracker for official results. Never bypass a security warning.</p>
+<p class="wf-note">Both options use Apple’s clock. For heart rate, distance and elapsed time, open Workout and start an Outdoor Run.</p>
 </div>
-<div id="kw-apple">
-<p><strong>Developer preview of all four themes.</strong> This is watchOS workout app source code. It cannot be installed directly from an iPhone or used as a system watch face.</p>
+<div id="wf-galaxy" hidden>
+<p>Save the background to your Android phone. Your Galaxy Watch adds the time.</p>
+<a download class="wf-primary" id="wf-android">Download Galaxy photo</a>
 <ol>
-<li>Extract the ZIP on a Mac with Xcode and XcodeGen.</li>
-<li>In the folder with project.yml, run <code>xcodegen generate</code>. Open the generated project and set your signing team and bundle ID.</li>
-<li>Check HealthKit and workout processing, then build to a paired Apple Watch running watchOS 10 or later.</li>
-<li>Choose a theme, start an outdoor run and grant Health permissions. Tap the timer to end and save to Apple Health.</li>
+<li>Open <b>Galaxy Wearable → Watch faces</b> and select <b>Photos</b> or <b>My Photo+</b>.</li>
+<li>Tap <b>Customise → Background → + → Gallery</b>. Choose the photo in Downloads.</li>
+<li>Adjust the crop and clock, then tap <b>Save</b>.</li>
 </ol>
-<p>Source code only. This app has not been compiled. See README.txt in the ZIP.</p>
+<p class="wf-note">For live metrics, start Running in Samsung Health. The photo itself doesn’t track workouts.</p>
+<details id="wf-advanced"><summary>Full Galaxy face + running app</summary>
+<p><b>Advanced setup · Wear OS 4+</b></p>
+<p>These experimental builds haven’t been tested on a watch. Installation requires a third-party Android app and wireless debugging, which gives the paired device access to your watch. Use only your own devices on a trusted private Wi-Fi network. Never dismiss a security warning to install.</p>
+<img id="wf-dial" width="150" height="150" alt="Galaxy watch face with sample readings">
+<a download class="wf-primary" id="wf-zip">Download Galaxy ZIP</a>
+<ol>
+<li>Extract the ZIP in Downloads on your phone. Both APK files are for the watch.</li>
+<li>Get <a href="https://play.google.com/store/apps/details?id=org.freepoc.wearinstaller2" target="_blank" rel="noopener">Wear Installer 2</a> on your phone. Follow its <a href="https://freepoc.org/wear-installer-2-help-page/" target="_blank" rel="noopener">pairing guide</a>. Keep the pairing code private.</li>
+<li>In that app, choose <b>Custom APK → wear.apk → Install</b>. Repeat for <b>face.apk</b>. Switch off wireless and ADB debugging immediately, even if installation fails.</li>
+<li>Hold the watch face, choose <b>Add watch face</b> and select <b id="wf-label"></b>.</li>
+<li>Tap <b>Open Run → Start Run</b> in KM Run Test. Allow location and heart rate access. Wait for GPS outdoors. Tap the timer to end.</li>
+</ol>
+<p>The separate app shows time, heart rate, approximate distance and elapsed time. It keeps readings in memory without saving a route or syncing to Samsung Health.</p>
+</details>
 </div>
-<a id="kw-download" download></a>
+<details id="wf-concept"><summary>Preview the workout layout</summary><img id="wf-sample" alt="Apple Watch and Galaxy Watch workout concepts with sample metrics"><p class="wf-note">Illustration only. The photo faces show the clock. The custom Apple workout app is available as <a href="/km-apple-source.zip" download>developer source code</a> only.</p></details>
+<div id="wf-styles" role="group" aria-label="Other designs"></div>
+</div>
 </dialog>
 
 </body></html>
-
