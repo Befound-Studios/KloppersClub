@@ -73,3 +73,28 @@
     for (const effect of running) effect.cancel();
   });
 })();
+
+(() => {
+  const links = [...document.querySelectorAll('.hub-nav a')];
+  if (!links.length) return;
+  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  let pending = false;
+  function update() {
+    pending = false;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let current = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= innerHeight * .32 || atEnd) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!pending) requestAnimationFrame(update);
+    pending = true;
+  }
+  for (const event of ['scroll', 'resize', 'pageshow', 'load']) window.addEventListener(event, schedule, {passive:true});
+  update();
+})();
