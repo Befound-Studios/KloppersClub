@@ -136,3 +136,18 @@ main p a:not(.btn,.more):hover{color:var(--orange)}
 }
 @keyframes km-ready{to{opacity:0;visibility:hidden}}
 @keyframes km-uncover{to{opacity:0;visibility:hidden}}
+
+/* Only documents using this stylesheet opt into the Marathon transition. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition { background: var(--orange); }
+  ::view-transition-group(root) { animation-duration: 360ms; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: km-fade-out 360ms ease-in-out both;
+  }
+  ::view-transition-new(root) { animation-name: km-fade-in; }
+  :root:active-view-transition .km-sweep { display:none; }
+}
+@keyframes km-fade-out { 0% {opacity:1} 46%,100% {opacity:0} }
+@keyframes km-fade-in { 0%,54% {opacity:0} 100% {opacity:1} }
