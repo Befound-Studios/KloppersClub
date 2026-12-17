@@ -93,3 +93,36 @@
   html {scroll-behavior:auto}
   .feature a:hover img {transform:none}
 }
+
+/* Section links live in the outer margin, separate from the shop departments. */
+.hub-nav{display:grid;z-index:12;font-weight:700;letter-spacing:-.025em}
+.hub-nav a{position:relative;white-space:nowrap;padding:15px 0;color:#425472}
+.hub-nav a::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#dce3ee}
+.hub-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
+.hub-nav a:is(:hover,:focus-visible,[aria-current])::after{background:var(--orange)}
+#clubs,#shop,main #stores{scroll-margin-top:32px}
+@media(min-width:1100px) and (min-height:420px){
+ body{max-width:1570px;padding-inline:158px 40px}
+ .hub-nav{position:fixed;top:50%;transform:translateY(-50%);left:max(20px,calc(50% - 765px));width:111px;font-size:16px}
+ .hub-nav a::before{content:"";display:block;width:7px;height:7px;position:absolute;left:0;top:calc(50% - 3px);background:var(--orange);transform:scale(0)}
+ .hub-nav a:is(:hover,:focus-visible,[aria-current]){padding-left:13px}
+ .hub-nav a:is(:hover,:focus-visible,[aria-current])::before{transform:scale(1)}
+}
+@media(max-width:1099.98px),(max-height:419.98px){
+ .hub-nav{position:sticky;top:0;grid-template-columns:repeat(3,1fr);background:#fffffff5;backdrop-filter:blur(12px);text-align:center;font-size:clamp(12px,3.4vw,16px)}
+ .hub-nav a{padding:14px 0}
+ #clubs,#shop,main #stores{scroll-margin-top:72px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hub-nav a,.hub-nav a::before,.hub-nav a::after{transition:padding .24s,transform .24s,background-color .24s,color .24s}
+}
+@media(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .shopping .pair{padding-block:clamp(24px,2.3vw,38px);isolation:isolate}
+ .shopping .pair article{min-width:0;transform-origin:left center;transition:transform .48s cubic-bezier(.22,.8,.24,1),box-shadow .4s,filter .4s}
+ .shopping .pair article:last-child{transform-origin:right center}
+ .shopping .pair:is(:has(article:hover),:has(:focus-visible)) article{transform:scale(.82);filter:saturate(.55)}
+ .shopping .pair:not(:has(:focus-visible)) article:hover,
+ #shop .pair article:has(:focus-visible){transform:scale(1.17);filter:none;z-index:1;box-shadow:0 18px 42px #10254a29,0 2px 8px #10254a12}
+ .shopping .pair article:is(:hover,:focus-within) h3 span{display:inline-block;transform:translateX(2px)}
+ .shopping .pair article .preview:hover img{transform:none}
+}
