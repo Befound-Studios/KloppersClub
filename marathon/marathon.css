@@ -114,3 +114,25 @@ main p a:not(.btn,.more):hover{color:var(--orange)}
 #kc-consent:not([hidden]){border-bottom-color:var(--orange)}
 #kc-consent button:is(:hover,:focus-visible){outline-color:var(--orange)}
 .strip a:hover::after{background:white}
+
+/* Marathon page entry. The diagonal follows the viewport corners at any aspect ratio. */
+.km-sweep{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .km-sweep{
+    display:block;position:fixed;inset:0;z-index:2147483647;
+    pointer-events:none;overflow:hidden;background:#f8efe7;
+    animation:km-uncover 140ms ease-out 1100ms forwards;
+  }
+  .km-sweep > span{
+    position:absolute;inset:0;background:var(--orange);
+    animation:km-stripe 380ms cubic-bezier(.42,0,.22,1) both;
+  }
+  .km-sweep.km-loaded{animation-name:km-ready;animation-delay:0s}
+}
+@keyframes km-stripe{
+  0%{transform:translate(-100%,100%);clip-path:polygon(0 91%,91% 0,100% 0,100% 9%,9% 100%,0 100%)}
+  56%{transform:translate(0,0);clip-path:polygon(0 91%,91% 0,100% 0,100% 9%,9% 100%,0 100%)}
+  100%{transform:translate(0,0);clip-path:polygon(0 0,0 0,100% 0,100% 100%,100% 100%,0 100%)}
+}
+@keyframes km-ready{to{opacity:0;visibility:hidden}}
+@keyframes km-uncover{to{opacity:0;visibility:hidden}}

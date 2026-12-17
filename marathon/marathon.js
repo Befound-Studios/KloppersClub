@@ -143,3 +143,26 @@ if ($('race-select')) {
   window.addEventListener('pageshow',switchRace);
   switchRace();
 }
+
+/* Start painting in CSS. Never keep the page covered for a slow external resource. */
+(() => {
+  const overlay = document.querySelector('.km-sweep');
+  if (!overlay) return;
+  const clear = () => overlay.remove();
+  if (getComputedStyle(overlay).display === 'none') return clear();
+  const loaded = new Promise(resolve => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, {once:true});
+  });
+  const stripe = overlay.firstElementChild.getAnimations()[0];
+  Promise.all([loaded, stripe?.finished]).then(() => {
+    if (overlay.isConnected && getComputedStyle(overlay).visibility !== 'hidden')
+      overlay.classList.add('km-loaded');
+  }, clear);
+  overlay.addEventListener('animationend', e => {
+    if (e.animationName !== 'km-stripe') clear();
+  });
+  window.addEventListener('pagehide', clear, {once:true});
+  window.addEventListener('keydown', clear, {once:true});
+  window.addEventListener('pointerdown', clear, {once:true,passive:true});
+})();
