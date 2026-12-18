@@ -1,0 +1,24 @@
+name: Kloppers watch simulator checks
+on:
+  push:
+    branches: [qa/watch-sim-20261218]
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Inspect all four Photos imports on paired simulators and open the separate workout app
+        run: bash qa/watch-sim/apple.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Apple-simulator-evidence
+          path: proof/
+          retention-days: 3
