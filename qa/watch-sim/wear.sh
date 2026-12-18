@@ -22,6 +22,8 @@ sz=$(android shell wm size|tr -d '\r' |awk '/size:/ {size=$NF} END{print size}')
 [[ $sz =~ ^[0-9]+x[0-9]+$ ]] || exit 1
 w=${sz%x*}; h=${sz#*x}
 android shell settings put system screen_off_timeout 1800000
+android shell settings put global auto_time_zone 0
+android shell cmd alarm set-timezone Asia/Tokyo
 android shell settings put system time_12_24 24
 android shell svc power stayon true
 android shell cmd location set-location-enabled true
@@ -66,7 +68,13 @@ for edition in race pace performance midnight; do
   android shell input keyevent KEYCODE_HOME
   android emu sensor set heart-rate 148
   sleep "$sleep_sec"
+  android emu sensor set heart-rate 133
+  sleep 5
+  android emu sensor set heart-rate 148
+  sleep 5
   capture "$edition-face"
+  android shell dumpsys package "$pkg" >"$out/$edition-package.log"
+  android shell dumpsys sensorservice |grep -iE "heart|kloppers|face.rwf|watchface" >"$out/$edition-sensor.log" || true
   android shell dumpsys wallpaper > "$out/$edition-wallpaper.log"
   android shell input tap $((w/2)) $((h*368/500))
   sleep "$sleep_sec"
@@ -93,6 +101,28 @@ for edition in race pace performance midnight; do
   android emu geo fix 26.210240 -29.100000 1380 10 3.4
   capture "$edition-progress"
   android shell dumpsys activity services "$run" > "$out/$edition-service.log"
+  android shell input tap $((w/2)) $((h*368/500))
+  sleep 2
+  capture "$edition-confirm"
+  android shell uiautomator dump /sdcard/window.xml >/dev/null
+  android exec-out cat /sdcard/window.xml > "$out/$edition-confirm.xml"
+  stop=$(python3 - "$out/$edition-confirm.xml" <<'CODE'
+import re,sys,xml.etree.ElementTree as ET
+for node in ET.parse(sys.argv[1]).iter():
+    t=node.get("text","")+" "+node.get("content-desc","")
+    if t.strip().lower() in ("end","end run","yes","stop","finish"):
+        a,b,c,d=map(int,re.findall(r"[0-9]+",node.get("bounds")))
+        print((a+c)//2,(b+d)//2)
+        break
+CODE
+)
+  if [[ -n "$stop" ]]; then android shell input tap $stop; fi
+  sleep 3
+  capture "$edition-after-end"
+  android shell input keyevent KEYCODE_HOME
+  android emu sensor set heart-rate 117
+  sleep 8
+  capture "$edition-return"
   android shell am force-stop "$run"
 done
 android logcat -d -v brief |grep -Ei 'kloppers|watchface|FATAL EXCEPTION|AndroidRuntime|SecurityException' |tail -n 1200 >"$out/diagnostics.log" || true
