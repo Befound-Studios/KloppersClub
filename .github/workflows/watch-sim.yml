@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   apple:
-    if: "!contains(github.event.head_commit.message, '[wear-only]') && !contains(github.event.head_commit.message, '[standalone]')"
+    if: "!contains(github.event.head_commit.message, '[wear-only]') && !contains(github.event.head_commit.message, '[standalone]') && !contains(github.event.head_commit.message, '[ultra]')"
     runs-on: macos-26
     timeout-minutes: 20
     env:
@@ -21,6 +21,48 @@ jobs:
         if: always()
         with:
           name: Apple-simulator-evidence
+          path: proof/
+          retention-days: 3
+  paired:
+    if: "contains(github.event.head_commit.message, '[ultra]')"
+    runs-on: macos-26
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Select a pre-paired Ultra 3
+        run: bash qa/watch-sim/paired-watch.sh
+      - name: Verify Apple Watch imports with a preconfigured second model
+        timeout-minutes: 7
+        run: |
+          xcrun simctl boot "$WATCH"
+          xcrun simctl list devices |grep -E 'watchOS|Booted'
+          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
+          xcrun simctl bootstatus "$WATCH" -b > proof/boot.log
+          bash qa/watch-sim/fallback.sh "$WATCH"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Ultra-import-result
+          path: proof/
+          retention-days: 3
+      - name: Check the iPhone Watch app and ClockKit without competing for memory
+        if: always() && env.PHONE != ''
+        timeout-minutes: 6
+        run: |
+          xcrun simctl shutdown "$WATCH" || true
+          xcrun simctl boot "$PHONE"
+          xcrun simctl bootstatus "$PHONE" -b > proof/ios-boot.log
+          xcrun simctl get_app_container "$PHONE" com.apple.Bridge app || true
+          xcrun simctl listapps "$PHONE" > proof/ios-apps.txt || true
+          bash qa/watch-sim/phone.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Phone-import-result
           path: proof/
           retention-days: 3
   standalone:
@@ -58,7 +100,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Compare an isolated heart rate formatting change on Wear OS 5
+      - name: Verify each published download in Wear OS 5
         shell: bash
         run: |
           set -eu
@@ -76,10 +118,10 @@ jobs:
           timeout 300 adb wait-for-device
           timeout 360 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 4; done'
           sleep 20
-          bash qa/watch-sim/wear-pulse.sh watch-faces proof
+          bash qa/watch-sim/wear.sh watch-faces proof
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: Diagnostic-pulse-test
+          name: Wear-OS-evidence
           path: proof/
           retention-days: 3
