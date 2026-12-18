@@ -22,3 +22,33 @@ jobs:
           name: Apple-simulator-evidence
           path: proof/
           retention-days: 3
+  wear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Boot Wear OS 5 and capture all four unmodified packages
+        shell: bash
+        run: |
+          set -eu
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager 'system-images;android-34;android-wear;x86_64' emulator >/dev/null
+          echo no | avdmanager create avd -n Runner -k 'system-images;android-34;android-wear;x86_64' --device 'wearos_small_round'
+          echo 'hw.sensors.heart_rate=yes' >> "$HOME/.android/avd/Runner.avd/config.ini"
+          echo 'hw.gps=yes' >> "$HOME/.android/avd/Runner.avd/config.ini"
+          mkdir -p proof
+          if [ -e /dev/kvm ] && [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(whoami):rw" /dev/kvm; fi
+          adb start-server
+          emulator -avd Runner -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -port 5554 >proof/emulator.log 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 360 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 4; done'
+          sleep 20
+          bash qa/watch-sim/wear.sh watch-faces proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Wear-OS-evidence
+          path: proof/
+          retention-days: 3
