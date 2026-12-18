@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   apple:
-    if: "!contains(github.event.head_commit.message, '[wear-only]')"
+    if: "!contains(github.event.head_commit.message, '[wear-only]') && !contains(github.event.head_commit.message, '[standalone]')"
     runs-on: macos-26
     timeout-minutes: 20
     env:
@@ -21,6 +21,33 @@ jobs:
         if: always()
         with:
           name: Apple-simulator-evidence
+          path: proof/
+          retention-days: 3
+  standalone:
+    if: "contains(github.event.head_commit.message, '[standalone]')"
+    runs-on: macos-26
+    timeout-minutes: 22
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build the published workout source and verify a standalone Apple Watch
+        run: bash qa/watch-sim/watch-only.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Apple-workout-screens
+          path: proof/
+          retention-days: 3
+      - name: Try native watchOS ClockKit imports for each downloaded design
+        if: always() && env.WATCH != ''
+        run: bash qa/watch-sim/fallback.sh "$WATCH"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Apple-native-import
           path: proof/
           retention-days: 3
   wear:
